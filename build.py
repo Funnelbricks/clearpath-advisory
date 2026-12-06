@@ -165,7 +165,7 @@ HOME = f"""
 <span class="issue" style="--x:52%;--y:12%;--d:.35s">Geen nieuwe klanten</span>
 <span class="issue" style="--x:30%;--y:66%;--d:.7s">Energie lekt weg</span>
 <span class="issue" style="--x:62%;--y:58%;--d:1.05s">Rendement blijft achter</span>
-{"".join(f'<span class="node" data-at="{a}" style="--d:{d}s"><b></b>{w}</span>' for a, d, w in ((.3, .5, "Focus"), (.58, 1.1, "Structuur"), (.84, 1.7, "Regie")))}
+{"".join(f'<span class="node" data-at="{a}" style="--d:{d}s"><b></b><span>{w}</span></span>' for a, d, w in ((.3, .5, "Focus"), (.58, 1.1, "Structuur"), (.84, 1.7, "Regie")))}
 </div>
 <div class="story-f">
 <p class="cap"><span data-c="1">Waar lekt je omzet weg?</span><span data-c="2">Eén helder pad: focus, structuur en regie.</span><span data-c="3">Een commerciële organisatie die werkt, ook zonder jou.</span></p>
