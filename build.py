@@ -36,7 +36,9 @@ def page(slug, title, desc, body):
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="css/site.css?v={VER}"><script>document.documentElement.classList.add('js')</script></head><body>
 <div class="frame">
@@ -68,19 +70,30 @@ CTA = f"""<section class="cta-wrap"><div class="cta" data-dark>
 <div class="acts">{KENNIS}<a class="ghost" href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')} WhatsApp</a><a class="ghost" href="tel:{TEL}">{icon('phone')} Bel me</a></div>
 </div></section>"""
 
-CHECK = '<i class="ph ph-check-circle"></i>'
-CHART = """<svg class="chart" viewBox="0 0 240 90" aria-hidden="true"><path class="area" d="M0 80C30 78 45 70 70 66S110 60 130 48 175 30 200 22 230 12 240 10V90H0Z"/><path class="line" pathLength="1" d="M0 80C30 78 45 70 70 66S110 60 130 48 175 30 200 22 230 12 240 10"/></svg>"""
+# Product-style panels: hairline rows, mono indices, no icon tiles or bubbly chips.
+GRID = "".join(f'<line x1="0" x2="320" y1="{y}" y2="{y}"/>' for y in (14, 52, 90, 128))
+CHART = f"""<svg class="chart" viewBox="0 0 320 140" aria-hidden="true"><g class="grid">{GRID}</g>
+<path class="s1" pathLength="1" d="M0 112C40 108 70 98 110 92S180 80 220 70 290 54 320 50"/>
+<path class="s2" pathLength="1" d="M0 122C40 120 70 114 110 104S180 76 220 58 290 30 320 22"/><circle class="end" cx="320" cy="22" r="4"/></svg>
+<p class="legend"><span class="k1">Omzet</span><span class="k2">Rendement</span><span class="note">Illustratief</span></p>"""
 
 
-def feed(title, tag, items):
-    li = "".join(f'<li><i class="ph ph-{i}"></i><span><small>{k}</small>{t}</span></li>' for i, k, t in items)
-    return f'<div class="ui feed" data-feed><p class="ui-h"><span>{title}</span><em class="tag live">{tag}</em></p><ul>{li}</ul></div>'
+def panel(title, status, body, cls="", live=False):
+    return f'<div class="ui {cls}"{" data-feed" if live else ""}><p class="ui-h"><span>{title}</span><em class="st{" live" if live else ""}">{status}</em></p>{body}</div>'
 
 
-UI_REGIE = f"""<div class="ui"><p class="ui-h"><span>Commerciële regie</span><em class="tag">Op koers</em></p>
-<ul class="checks"><li>{CHECK}Focus op kansen die renderen</li><li>{CHECK}Structuur in het salesproces</li><li>{CHECK}Regie zonder de ondernemer</li></ul></div>"""
-UI_KLANT = feed("Marktsignalen", "Live", [("buildings", "Signaal", "Bedrijf breidt uit"), ("trend-up", "Signaal", "Nieuwe investering"), ("handshake", "Resultaat", "Gesprek met beslisser")])
-UI_FIN = f'<div class="ui"><p class="ui-h"><span>Wat groei oplevert</span><em class="tag">Rendement</em></p>{CHART}<p class="axis"><span>Omzet</span><span>Rendement</span><span>Rust</span><span>Waarde</span></p></div>'
+def rows(items):
+    return '<ol class="rows">' + "".join(f'<li><span class="n">{i + 1:02d}</span><span>{t}</span></li>' for i, t in enumerate(items)) + "</ol>"
+
+
+def checks(items):
+    tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.2 3L13 4.5"/></svg>'
+    return '<ul class="checks">' + "".join(f'<li style="--i:{i}">{tick}<span><b>{a}</b>{b}</span></li>' for i, (a, b) in enumerate(items)) + "</ul>"
+
+
+UI_REGIE = panel("Commerciële regie", "Op koers", checks([("Focus", "Energie naar kansen die renderen"), ("Structuur", "Een salesproces dat staat"), ("Regie", "Zonder dat alles op jou rust")]))
+UI_KLANT = panel("Marktsignalen", "Live", rows(["Bedrijf breidt uit", "Nieuwe investering", "Nieuwe behoefte", "Gesprek met de juiste beslisser"]), live=True)
+UI_FIN = panel("Wat groei oplevert", "Rendement", CHART)
 
 HERKEN = [
     ("Je bent nog altijd de belangrijkste verkoper", "in je eigen bedrijf."),
@@ -136,10 +149,11 @@ HOME = f"""
 <p class="lead">Ik breng scherp in beeld waarom commerciële resultaten achterblijven en zorg dat ze structureel verbeteren.</p>
 <div class="acts">{KENNIS}<a class="ghost" href="#herken">Herken je dit? {icon('arrow-down')}</a></div></div>
 <div class="hero-ui" aria-hidden="true">
-{feed("Waar omzet blijft liggen", "Scan", [("user-circle", "Signaal", "Ondernemer is de hoofdverkoper"), ("arrows-clockwise", "Signaal", "Nieuwe business blijft uit"), ("battery-low", "Signaal", "Energie naar kansen zonder resultaat"), ("chart-line-down", "Signaal", "Omzet groeit, rendement niet")])}
-<div class="ui ui-next"><p class="mono">Clearpath · volgende stap</p><p class="ui-t">Focus, structuur en regie in je commercie</p>
-<svg class="chart sm" viewBox="0 0 240 60"><path class="line" pathLength="1" d="M0 52C40 50 60 44 90 40S140 30 170 20 220 8 240 6"/></svg></div>
-</div></div>
+<div class="ui glass" data-feed><p class="ui-h"><span>Commerciële scan</span><em class="st live">Analyse</em></p>
+{rows(["De ondernemer is de hoofdverkoper", "Nieuwe business blijft uit", "Energie gaat naar kansen zonder resultaat", "Omzet groeit, rendement niet"])}
+<div class="next"><p class="mono">Volgende stap</p><p>Focus, structuur en regie</p>
+<svg viewBox="0 0 320 70" class="chart"><g class="grid"><line x1="0" x2="320" y1="10" y2="10"/><line x1="0" x2="320" y1="40" y2="40"/><line x1="0" x2="320" y1="70" y2="70"/></g><path class="s2" pathLength="1" d="M0 62C50 60 90 52 140 44S230 22 320 10"/><circle class="end" cx="320" cy="10" r="4"/></svg></div>
+</div></div></div>
 <div class="wrap stats">
 <div><b><span data-count="20">20</span>+</b><p>jaar aan tafel met ondernemers en zakelijk leiders</p></div>
 <div><b>CFP®</b><p>Certified Financial Planner, commercieel én financieel</p></div>
@@ -152,9 +166,10 @@ HOME = f"""
 <h2 class="h2">Zo laten de meeste ondernemers <em>omzet liggen.</em></h2>
 <p class="sub">Niet door de markt, maar door wat er binnen gebeurt.</p>
 <ol class="nums">{"".join(f'<li><span>{i + 1:02d}</span><p><b>{a}</b> {b}</p></li>' for i, (a, b) in enumerate(HERKEN))}</ol></div>
-<div class="oldcard rv" data-dark aria-hidden="true"><p class="mono row"><span>Het oude patroon</span><span>Eén paar schouders</span></p>
-<p class="oldtitle">ALLES OP<br>JOUW<br>SCHOUDERS.</p>
-<div class="stack">{"".join(f'<span style="--i:{i}">{w}<small>jij</small></span>' for i, w in enumerate(["Verkoop", "Acquisitie", "Salesteam", "Marges", "Cijfers"]))}</div></div>
+<div class="oldcard rv" data-dark aria-hidden="true"><p class="mono row"><span>Het oude patroon</span><span>Rol / eigenaar</span></p>
+<p class="oldtitle">Alles op <em>jouw</em> schouders.</p>
+<ol class="roles">{"".join(f'<li style="--i:{i}"><span>{w}</span><i></i><b>Jij</b></li>' for i, w in enumerate(["Verkoop", "Acquisitie", "Salesteam", "Marges", "Cijfers"]))}</ol>
+<p class="mono sum"><span>5 rollen</span><span>1 persoon</span></p></div>
 </div></section>
 
 <section class="sec"><div class="wrap"><p class="statement" data-words><b>Het ligt zelden aan de markt.</b> Wanneer commerciële resultaten achterblijven, ligt de oorzaak meestal dichter bij huis. Het ontbreekt aan focus, structuur en regie. Mijn rol is niet die van extra verkoper: ik zorg dat je commerciële organisatie werkt, ook zonder mij.</p></div></section>
@@ -175,9 +190,9 @@ HOME = f"""
 <div class="rv"><h2 class="h2">Wat groei <em>werkelijk oplevert.</em></h2></div>
 <div class="bento">
 <div class="tile rv"><h3>Rendement</h3><p>Groei die je terugziet in je marge, niet alleen in je omzet.</p>
-<div class="ui in-tile"><p class="ui-h"><span>Omzet en rendement</span></p>{CHART}</div></div>
+{panel("Omzet en rendement", "Trend", CHART, "in-tile")}</div>
 <div class="tile soft rv"><h3>Rust</h3><p>Een commerciële organisatie die werkt, ook als jij er niet bovenop zit.</p>
-<div class="floaters"><span class="ui chip-ui">{CHECK}Salesproces staat</span><span class="ui chip-ui">{CHECK}Team weet wat te doen</span><span class="ui chip-ui">{CHECK}Jij stuurt op hoofdlijnen</span></div></div>
+{panel("Jouw organisatie", "Zelfstandig", checks([("Salesproces", "Staat en wordt gevolgd"), ("Team", "Weet wat er moet gebeuren"), ("Jij", "Stuurt op hoofdlijnen")]), "in-tile")}</div>
 <div class="tile dark rv" data-dark><h3>Waarde</h3><p class="quote">Wat we samen opbouwen, blijft werken als ik vertrek.</p><p>Een onderneming die minder van jou afhangt, is meer waard.</p></div>
 </div></div></section>
 
@@ -208,12 +223,15 @@ SVC = [
 ]
 
 
+PANEL_IMG = {"regie": "overleg-tafel", "klanten": "werksessie", "financieel": "boardroom"}
+
+
 def agent(s):
     key, label, col, h, lead, txt, feats, ui = s
     return f"""<section class="agent" id="{key}"><div class="wrap agent-in">
 <p class="dot {col}">{label}</p>
 <div><div class="rv"><h2 class="h2">{h}</h2><p class="sub">{lead}</p><p class="body">{txt}</p></div>
-<div class="panel {col} rv">{ui}</div>
+<div class="panel rv"><img src="img/{PANEL_IMG[key]}.webp" alt="" loading="lazy">{ui}</div>
 <dl class="feats">{"".join(f'<div class="rv"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in feats)}</dl></div>
 </div></section>"""
 
@@ -272,7 +290,7 @@ CONTACT = f"""
 <ul class="proof"><li>{icon('clock')}30 minuten, op een moment dat jou uitkomt</li><li>{icon('seal-check')}Certified Financial Planner (CFP®)</li><li>{icon('handshake')}Ruim twintig jaar aan tafel met ondernemers</li></ul>
 <div class="who"><span class="avatar sm" aria-hidden="true">PvO</span><span><b>Peter van Ooijen CFP®</b>Ondernemer, commercieel en financieel</span></div>
 </div>
-<div class="book" id="plannen"><div class="book-h"><span><b>Plan je kennismaking</b><small>30 minuten · online agenda</small></span><em class="tag live">Agenda open</em></div>
+<div class="book" id="plannen"><div class="book-h"><span><b>Plan je kennismaking</b><small>30 minuten · online agenda</small></span><em class="st live">Agenda open</em></div>
 <div class="calendly-inline-widget" data-url="{CAL}/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=2f7f7b" style="min-width:280px;height:640px"></div>
 <noscript><a class="pill" href="{CAL}"><span>Plan een kennismaking</span></a></noscript></div>
 </div></section>
