@@ -25,13 +25,21 @@ if (LANG === 'en' && window.EN) {
   if (md) md.content = T(md.content);
 }
 document.documentElement.classList.remove('tr-wait');
-$$('[data-lang]').forEach((b) => {
-  b.querySelector('[data-lang-label]').textContent = LANG === 'en' ? 'NL' : 'EN';
-  b.setAttribute('aria-label', LANG === 'en' ? 'Bekijk in het Nederlands' : 'View in English');
-  b.addEventListener('click', () => {
-    try { localStorage.lang = LANG === 'en' ? 'nl' : 'en'; } catch (e) {}
-    location.reload();
+// Language globe: click spins the globe and opens the country menu
+$$('[data-lang]').forEach((w) => {
+  const btn = w.querySelector('.lang');
+  const open = (v) => { w.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); };
+  w.querySelectorAll('[data-set]').forEach((o) => {
+    o.setAttribute('aria-checked', o.dataset.set === LANG);
+    o.addEventListener('click', () => {
+      if (o.dataset.set === LANG) return open(false);
+      try { localStorage.lang = o.dataset.set; } catch (e) {}
+      location.reload();
+    });
   });
+  btn.addEventListener('click', (e) => { e.stopPropagation(); open(!w.classList.contains('open')); });
+  document.addEventListener('click', (e) => { if (!w.contains(e.target)) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
 });
 
 // Mobile menu
