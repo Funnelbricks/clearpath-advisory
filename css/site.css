@@ -628,3 +628,5 @@ img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--s
 .res span{color:var(--muted)}
 .res i{background:rgb(14 35 48/.07)}
 .res i::after{background:var(--teal)}
+.story .res em{color:var(--muted)}
+.story:not([data-act="2"]):not([data-act="3"]) .road{opacity:0}
