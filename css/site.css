@@ -198,7 +198,7 @@ h1{font-size:clamp(46px,6vw,88px);line-height:.98}
 .route li{position:relative}
 .route li>i,.route li>.mono{width:56px;height:56px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--teal);position:relative;z-index:1}
 .route .mono{font-size:14px;color:var(--teal-d)}
-.route h3{font-size:22px;margin:22px 0 8px}
+.route h3,.route h2{font-size:22px;line-height:1.2;margin:22px 0 8px}
 .route p{color:var(--muted);font-size:16px}
 .route.big{margin-top:0}
 

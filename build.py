@@ -279,7 +279,7 @@ AANPAK_STEPS = [
 
 AANPAK = head("Aanpak", "Geen vaste rol. <em>Wel een helder doel.</em>", "Zo verloopt een traject, van eerste gesprek tot overdracht.") + f"""
 <div class="flow">{FLOWLINE}<section class="sec"><div class="wrap">
-<ol class="route big">{"".join(f'<li class="rv"><span class="mono">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(AANPAK_STEPS))}</ol></div></section>
+<ol class="route big">{"".join(f'<li class="rv"><span class="mono">{i + 1:02d}</span><h2>{t}</h2><p>{d}</p></li>' for i, (t, d) in enumerate(AANPAK_STEPS))}</ol></div></section>
 <section class="sec"><div class="wrap"><p class="statement" data-words><b>Waarom afgebakend?</b> Een project met een begin en een eind dwingt tot focus. Je weet vooraf wat je mag verwachten en achteraf wat het heeft opgeleverd. Wat we samen opbouwen, blijft werken als ik vertrek.</p></div></section>
 <section class="sec"><div class="wrap"><figure class="band rv"><img src="img/pad-heuvels.webp" alt="Weg die door een heuvellandschap slingert" loading="lazy"><figcaption>Rendement, rust en waarde van de onderneming.</figcaption></figure></div></section>
 </div>{CTA}"""
