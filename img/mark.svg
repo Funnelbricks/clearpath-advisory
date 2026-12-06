@@ -1,2 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f7f7b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="6" fill="#2f7f7b"/>
 <path d="M46 100C50 70 68 50 100 44V58C78 61 64 76 60 100Z" fill="#fff"/><path d="M0 100C14 82 30 74 46 72C40 80 37 90 36 100Z" fill="#cfe3e1"/></svg>

@@ -1,12 +1,112 @@
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Mobile menu
 const burger = document.querySelector('.burger');
 burger.addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
   burger.setAttribute('aria-expanded', open);
 });
+
+// Nav turns dark while a [data-dark] block sits under it
+const nav = document.querySelector('.nav');
+const under = new Set();
+const navIO = new IntersectionObserver((es) => {
+  es.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)));
+  nav.classList.toggle('on-dark', under.size > 0);
+}, { rootMargin: '-40px 0px -' + (innerHeight - 42) + 'px 0px' });
+$$('[data-dark]').forEach((el) => navIO.observe(el));
+
+// Headline word-by-word blur-in
+$$('[data-split]').forEach((h) => {
+  let i = 0;
+  const walk = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w.trim()) return frag.append(w);
+        const s = document.createElement('span');
+        s.className = 'wd'; s.textContent = w; s.style.animationDelay = (0.15 + i++ * 0.08) + 's';
+        frag.append(s);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  if (!reduce) walk(h);
+});
+
+// Statement: words fill in once visible
+$$('[data-words]').forEach((p) => {
+  const b = p.querySelector('b');
+  [...p.childNodes].filter((n) => n.nodeType === 3).forEach((n) => {
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach((w) => {
+      if (!w.trim()) return frag.append(w);
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.append(s);
+    });
+    n.replaceWith(frag);
+  });
+  p.classList.add('rv');
+  p.dataset.b = b ? 1 : 0;
+});
+
+// Reveal on scroll (+ count-up, statement fill)
 const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 70 + 'ms';
-  io.observe(el);
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  el.classList.add('in');
+  io.unobserve(el);
+  $$('.w', el).forEach((w, i) => setTimeout(() => w.classList.add('on'), reduce ? 0 : 40 * i));
+}), { rootMargin: '0px 0px -10% 0px' });
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+$$('[data-count]').forEach((el) => {
+  const end = +el.dataset.count;
+  if (reduce) return;
+  const t0 = performance.now() + 600;
+  const tick = (t) => {
+    const p = Math.min(1, Math.max(0, (t - t0) / 1600));
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  el.textContent = '0';
+  requestAnimationFrame(tick);
+});
+
+// Live feed cards: items light up one by one, then loop
+$$('[data-feed]').forEach((f) => {
+  const items = $$('li', f);
+  if (reduce) return items.forEach((li) => li.classList.add('on'));
+  let n = 0;
+  const step = () => {
+    if (n === items.length) { items.forEach((li) => li.classList.remove('on')); n = 0; return setTimeout(step, 700); }
+    items[n++].classList.add('on');
+    setTimeout(step, n === items.length ? 2600 : 900);
+  };
+  setTimeout(step, 800);
+});
+
+// Tabs with progress fill (auto-advance on animationend), pause, prev/next
+$$('.tabwrap').forEach((w) => {
+  const tabs = $$('.tab', w), slides = $$('.slide', w), cur = w.querySelector('[data-cur]');
+  let i = 0;
+  const go = (n) => {
+    i = (n + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    cur.textContent = String(i + 1).padStart(2, '0');
+  };
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => go(k));
+    t.addEventListener('animationend', () => go(i + 1));
+  });
+  w.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+  w.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
+  const pb = w.querySelector('[data-pause]');
+  pb.addEventListener('click', () => {
+    const p = w.classList.toggle('paused');
+    pb.innerHTML = `<i class="ph ph-${p ? 'play' : 'pause'}" aria-hidden="true"></i>`;
+    pb.setAttribute('aria-label', p ? 'Afspelen' : 'Pauzeren');
+  });
+  if (reduce) w.classList.add('paused');
 });

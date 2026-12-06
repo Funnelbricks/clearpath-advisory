@@ -7,10 +7,11 @@ TEL, TEL_TXT = "+31683826581", "06 83 82 65 81"
 WA = "https://wa.me/31683826581"
 MAIL = "info@verbeterjezaken.nl"  # ponytail: swap to the Clearpath domain once it exists
 LINKEDIN = "https://www.linkedin.com/in/peter-van-ooijen/"
+VER = "dev"  # set in __main__ from a css/js hash (cache-busting)
 
 NAV = [("index", "Home"), ("diensten", "Diensten"), ("aanpak", "Aanpak"), ("over", "Over Peter"), ("contact", "Contact")]
 
-MARK = """<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2f7f7b"/>
+MARK = """<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="6" fill="#2f7f7b"/>
 <path d="M46 100C50 70 68 50 100 44V58C78 61 64 76 60 100Z" fill="#fff"/><path d="M0 100C14 82 30 74 46 72C40 80 37 90 36 100Z" fill="#cfe3e1"/></svg>"""
 
 LOGO = f'<a class="logo" href="index.html" aria-label="Clearpath Advisory, naar home">{MARK}<span><b>Clearpath</b><small>Advisory</small></span></a>'
@@ -18,6 +19,13 @@ LOGO = f'<a class="logo" href="index.html" aria-label="Clearpath Advisory, naar 
 
 def icon(name):
     return f'<i class="ph ph-{name}" aria-hidden="true"></i>'
+
+
+def pill(label, href, cls=""):
+    return f'<a class="pill {cls}" href="{href}"><span>{label}</span><b>{icon("arrow-up-right")}</b></a>'
+
+
+KENNIS = pill("Kennismaken", "contact.html#plannen")
 
 
 def page(slug, title, desc, body):
@@ -28,167 +36,229 @@ def page(slug, title, desc, body):
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="css/site.css"><script>document.documentElement.classList.add('js')</script></head><body>
-<header class="nav"><div class="wrap bar">{LOGO}<nav class="links" id="menu">{links}</nav>
-<a class="btn" href="contact.html#plannen">Kennismaken</a>
+<link rel="stylesheet" href="css/site.css?v={VER}"><script>document.documentElement.classList.add('js')</script></head><body>
+<div class="frame">
+<header class="nav"><div class="bar">{LOGO}<nav class="links" id="menu">{links}</nav>
+{pill("Kennismaken", "contact.html#plannen", "sm")}
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>
 <main>{body}</main>
 <footer><div class="wrap foot">
-<div>{LOGO}<p>Commerciële en financiële regie voor het mkb.</p></div>
+<div>{LOGO}<p>Commerciële en financiële regie voor het mkb. Projecten met een duidelijk begin, eind en meetbaar resultaat.</p></div>
 <div><h4>Pagina's</h4>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</div>
+<div><h4>Diensten</h4><a href="diensten.html#regie">Commerciële regie</a><a href="diensten.html#klanten">Nieuwe klanten vinden</a><a href="diensten.html#financieel">Commercieel en financieel</a></div>
 <div><h4>Contact</h4><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
-</div><div class="wrap legal">&copy; Clearpath Advisory</div></footer>
-<script src="js/site.js" defer></script></body></html>"""
+</div><div class="wrap legal"><span>&copy; Clearpath Advisory</span><span>Commercieel en financieel</span></div></footer>
+</div>
+<script src="js/site.js?v={VER}" defer></script></body></html>"""
 
 
-CTA = f"""<section class="cta"><div class="wrap cta-in">
-<h2>Waar laat jij omzet liggen?<span>Laten we het onderzoeken.</span></h2>
-<div class="cta-acts"><a class="btn btn-lg" href="contact.html#plannen">Kennismaken</a>
-<a class="chip" href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')} WhatsApp</a>
-<a class="chip" href="tel:{TEL}">{icon('phone')} Bel me</a></div></div></section>"""
+def head(eyebrow, h1, lead):
+    """Dark page header shared by inner pages."""
+    return f"""<section class="hero hero-sm" data-dark><div class="hero-bg"><img src="img/hero-pad.webp" alt="" aria-hidden="true"></div>
+<div class="wrap hero-in"><div class="hero-txt"><p class="eyebrow">/ {eyebrow}</p><h1 data-split>{h1}</h1><p class="lead">{lead}</p></div></div></section>"""
+
+
+CTA = f"""<section class="cta-wrap"><div class="cta" data-dark>
+<p class="eyebrow">/ Jouw volgende stap</p>
+<h2>Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></h2>
+<p>Plan een kennismaking. Vrijblijvend, en we maken het meteen concreet.</p>
+<div class="acts">{KENNIS}<a class="ghost" href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')} WhatsApp</a><a class="ghost" href="tel:{TEL}">{icon('phone')} Bel me</a></div>
+</div></section>"""
+
+CHECK = '<i class="ph ph-check-circle"></i>'
+CHART = """<svg class="chart" viewBox="0 0 240 90" aria-hidden="true"><path class="area" d="M0 80C30 78 45 70 70 66S110 60 130 48 175 30 200 22 230 12 240 10V90H0Z"/><path class="line" pathLength="1" d="M0 80C30 78 45 70 70 66S110 60 130 48 175 30 200 22 230 12 240 10"/></svg>"""
+
+
+def feed(title, tag, items):
+    li = "".join(f'<li><i class="ph ph-{i}"></i><span><small>{k}</small>{t}</span></li>' for i, k, t in items)
+    return f'<div class="ui feed" data-feed><p class="ui-h"><span>{title}</span><em class="tag live">{tag}</em></p><ul>{li}</ul></div>'
+
+
+UI_REGIE = f"""<div class="ui"><p class="ui-h"><span>Commerciële regie</span><em class="tag">Op koers</em></p>
+<ul class="checks"><li>{CHECK}Focus op kansen die renderen</li><li>{CHECK}Structuur in het salesproces</li><li>{CHECK}Regie zonder de ondernemer</li></ul></div>"""
+UI_KLANT = feed("Marktsignalen", "Live", [("buildings", "Signaal", "Bedrijf breidt uit"), ("trend-up", "Signaal", "Nieuwe investering"), ("handshake", "Resultaat", "Gesprek met beslisser")])
+UI_FIN = f'<div class="ui"><p class="ui-h"><span>Wat groei oplevert</span><em class="tag">Rendement</em></p>{CHART}<p class="axis"><span>Omzet</span><span>Rendement</span><span>Rust</span><span>Waarde</span></p></div>'
 
 HERKEN = [
-    ("user-circle", "Ben je nog altijd de belangrijkste verkoper in je eigen bedrijf?"),
-    ("arrows-clockwise", "Komt je omzet vooral van bestaande klanten, terwijl nieuwe business uitblijft?"),
-    ("battery-low", "Gaat er veel energie naar kansen die uiteindelijk weinig opleveren?"),
-    ("users-three", "Vallen je salesmensen tegen, of vind je de juiste niet?"),
-    ("chart-line-down", "Groeit je omzet, maar blijft het rendement achter?"),
+    ("Je bent nog altijd de belangrijkste verkoper", "in je eigen bedrijf."),
+    ("Omzet komt vooral van bestaande klanten,", "terwijl nieuwe business uitblijft."),
+    ("Veel energie gaat naar kansen", "die uiteindelijk weinig opleveren."),
+    ("Je salesmensen vallen tegen,", "of je vindt de juiste niet."),
+    ("Je omzet groeit,", "maar het rendement blijft achter."),
 ]
 
-HOME = f"""
-<section class="hero"><div class="wrap hero-in">
-<div class="hero-txt rv">
-<p class="eyebrow">Commerciële regie voor het mkb</p>
-<h1>Waar laat jij <em>omzet</em> liggen?</h1>
-<p class="lead">Ik breng scherp in beeld waarom commerciële resultaten achterblijven en zorg dat ze structureel verbeteren.</p>
-<div class="acts"><a class="btn btn-lg" href="contact.html#plannen">Kennismaken</a><a class="link" href="aanpak.html">Bekijk de aanpak {icon('arrow-right')}</a></div>
-</div>
-<figure class="hero-img rv"><img src="img/hero-pad.webp" alt="Luchtfoto van een slingerende weg door groene heuvels" width="960" height="640" fetchpriority="high"></figure>
-</div></section>
+SLIDES = [
+    ("regie", "Commerciële regie", "compass", "Focus, structuur en regie.", "Zonder dat alles op jou rust.",
+     "Wanneer resultaten achterblijven ontbreekt het meestal aan focus, structuur en regie. Ik breng scherp in beeld waar het knelt en zorg dat het structureel verbetert.",
+     ["Focus", "Structuur", "Regie"], "werksessie", UI_REGIE),
+    ("klanten", "Nieuwe klanten vinden", "binoculars", "Eerder aan tafel.", "Bij de juiste beslissers.",
+     "Bedrijven groeien, investeren, breiden uit of krijgen nieuwe behoeften. Juist daar ontstaan kansen. Ik kwalificeer ze en benader de juiste beslissers met een concrete aanleiding.",
+     ["Marktsignalen", "Kwalificatie", "Beslissers"], "gesprek", UI_KLANT),
+    ("financieel", "Commercieel en financieel", "chart-line-up", "Omzet is waar het begint.", "Niet waar het ophoudt.",
+     "Vaak gaat een commercieel vraagstuk dieper: marges, financiering, strategische keuzes of de toekomst van de onderneming. Ook dan blijf ik betrokken gesprekspartner.",
+     ["Marges", "Financiering", "Strategie"], "boardroom", UI_FIN),
+]
 
-<section class="sec"><div class="wrap">
-<h2 class="h2 rv">Herken je dit?</h2>
-<div class="herken">{"".join(f'<div class="hk rv">{icon(i)}<p>{t}</p></div>' for i, t in HERKEN)}
-<a class="hk hk-cta rv" href="contact.html#plannen"><p>Eén of meer herkend? Dan is een gesprek de moeite waard.</p><span>Kennismaken {icon('arrow-right')}</span></a></div>
-</div></section>
 
-<section class="statement"><div class="wrap st-in">
-<h2 class="rv">Het ligt zelden aan de markt.</h2>
-<div class="rv"><p>Wanneer commerciële resultaten achterblijven, ligt de oorzaak meestal dichter bij huis. Het ontbreekt aan focus, structuur en regie, en er rust te veel op de schouders van de ondernemer.</p>
-<p class="strong">Mijn rol is niet die van extra verkoper. Ik zorg dat je commerciële organisatie werkt, ook zonder mij.</p></div>
-</div></section>
+def slide(i, s):
+    key, name, _, h1, h2, txt, chips, img, ui = s
+    return f"""<article class="slide{' on' if i == 0 else ''}" role="tabpanel" aria-label="{name}">
+<div class="slide-txt"><p class="mono">{i + 1:02d} · {name}</p><h3>{h1} <em>{h2}</em></h3><p>{txt}</p>
+<div class="chips">{"".join(f'<span>{x}</span>' for x in chips)}</div>
+<a class="arrow" href="diensten.html#{key}">Meer over {name.lower()} {icon('arrow-right')}</a></div>
+<div class="slide-vis"><img src="img/{img}.webp" alt="">{ui}</div></article>"""
 
-<section class="sec"><div class="wrap">
-<h2 class="h2 rv">Waar ik je mee help</h2>
-<div class="bento">
-<a class="tile feat rv" href="diensten.html#regie"><img src="img/werksessie.webp" alt="Werksessie aan tafel met notitieblokken" loading="lazy"><div><h3>Commerciële regie</h3><p>Focus, structuur en sturing in je commerciële organisatie, zodat groei niet meer van jou alleen afhangt.</p></div></a>
-<a class="tile rv" href="diensten.html#klanten"><div><h3>Nieuwe klanten vinden</h3><p>Marktontwikkelingen omzetten in concrete aanleidingen om met de juiste beslissers in gesprek te gaan.</p></div><span class="go">{icon('arrow-up-right')}</span></a>
-<a class="tile teal rv" href="diensten.html#financieel"><div><h3>Commercieel én financieel</h3><p>Sparren over marges, financiering en strategische keuzes, wanneer de vraag dieper gaat.</p></div><span class="go">{icon('arrow-up-right')}</span></a>
-</div></div></section>
 
-<section class="sec split"><div class="wrap split-in">
-<figure class="rv"><img src="img/aantekeningen.webp" alt="Hand die aantekeningen maakt naast een kop koffie" loading="lazy"></figure>
-<div class="rv"><h2 class="h2">Geen vaste rol. Wel een helder doel.</h2>
-<p>Ik werk in afgebakende projecten, met een duidelijk begin, een duidelijk eind en een meetbaar resultaat.</p>
-<p class="quote">Wat we samen opbouwen, blijft werken als ik vertrek.</p>
-<a class="link" href="aanpak.html">Zo werk ik {icon('arrow-right')}</a></div>
-</div></section>
+TABS = f"""<div class="tabs" role="tablist">{"".join(f'<button role="tab" aria-selected="{str(i == 0).lower()}" class="tab{" on" if i == 0 else ""}">{icon(s[2])}<span>{s[1]}</span></button>' for i, s in enumerate(SLIDES))}</div>
+<div class="slides">{"".join(slide(i, s) for i, s in enumerate(SLIDES))}</div>
+<div class="tab-ctl"><span class="mono"><b data-cur>01</b> / {len(SLIDES):02d}</span><span><button class="round" data-pause aria-label="Pauzeren">{icon('pause')}</button><button class="round" data-prev aria-label="Vorige">{icon('arrow-left')}</button><button class="round" data-next aria-label="Volgende">{icon('arrow-right')}</button></span></div>"""
 
-<section class="sec peter"><div class="wrap peter-in">
-<div class="rv"><p class="name">Peter van Ooijen CFP®</p><p class="role">Ondernemer, commercieel en financieel</p></div>
-<div class="rv"><p class="big">Ruim twintig jaar zit ik aan tafel met ondernemers en zakelijk leiders. Over hun commercie, hun cijfers en de keuzes die ertoe doen.</p>
-<a class="link" href="over.html">Meer over Peter {icon('arrow-right')}</a></div>
-</div></section>
-{CTA}"""
+WORDS = ["Focus", "Structuur", "Regie", "Rendement", "Rust", "Waarde", "Nieuwe klanten", "Scherp in beeld"]
+MARQ = f'<div class="marq" aria-hidden="true"><div>{"".join(f"<span>{w}</span>" for w in WORDS * 2)}</div></div>'
 
-DIENSTEN = f"""
-<section class="pagehead"><div class="wrap"><h1 class="rv">Diensten</h1>
-<p class="lead rv">Drie manieren waarop ik ondernemers help om meer uit hun commercie te halen, in rendement, in rust en in waarde van de onderneming.</p></div></section>
-
-<section class="sec svc" id="regie"><div class="wrap svc-in">
-<figure class="rv"><img src="img/overleg-tafel.webp" alt="Overleg aan tafel van bovenaf gezien" loading="lazy"></figure>
-<div class="rv"><h2 class="h2">Commerciële regie</h2>
-<p>Wanneer commerciële resultaten achterblijven, ontbreekt het meestal aan focus, structuur en regie. Ik breng scherp in beeld waar het knelt en zorg dat het structureel verbetert.</p>
-<ul class="ticks"><li>Jij hoeft niet langer de belangrijkste verkoper te zijn</li><li>Energie naar de kansen die wél iets opleveren</li><li>Grip op je salesmensen en de juiste mensen op de juiste plek</li></ul>
-<p class="note">Ik ben geen extra verkoper. Ik zorg dat je commerciële organisatie werkt, ook zonder mij.</p></div>
-</div></section>
-
-<section class="sec svc alt" id="klanten"><div class="wrap svc-in">
-<div class="rv"><h2 class="h2">Nieuwe klanten vinden</h2>
-<p>Nieuwe klanten vinden begint vóór het eerste gesprek. Bedrijven groeien, investeren, breiden uit of krijgen nieuwe behoeften. Juist daar ontstaan commerciële kansen.</p>
-<ul class="ticks"><li>Met slimme tools en een eigen aanpak ontdek ik welke marktontwikkelingen kansen bieden</li><li>Ik kwalificeer die kansen</li><li>Ik benader de juiste beslissers met een concrete aanleiding om in gesprek te gaan</li></ul>
-<p class="note">Zo zit je eerder aan tafel bij potentiële klanten, zonder zelf voortdurend de markt te hoeven afzoeken.</p></div>
-<figure class="rv"><img src="img/gesprek.webp" alt="Twee mensen in gesprek aan een tafel bij het raam" loading="lazy"></figure>
-</div></section>
-
-<section class="sec svc" id="financieel"><div class="wrap svc-in">
-<figure class="rv"><img src="img/boardroom.webp" alt="Lichte vergaderzaal met lange tafel" loading="lazy"></figure>
-<div class="rv"><h2 class="h2">Commercieel én financieel</h2>
-<p>Regelmatig blijkt een commercieel vraagstuk dieper te gaan: over marges en financiering, over strategische keuzes of over de toekomst van de onderneming.</p>
-<p>Ook dan blijf ik een betrokken gesprekspartner, commercieel en financieel. Omzet is waar het begint, niet waar het ophoudt.</p></div>
-</div></section>
-{CTA}"""
-
-STAPPEN = [
-    ("handshake", "Kennismaken", "We bespreken waar je staat en waar je omzet laat liggen. Vrijblijvend, en meteen concreet."),
-    ("magnifying-glass", "Scherp in beeld", "Ik breng in kaart waarom commerciële resultaten achterblijven. De vraag achter de vraag."),
-    ("path", "Afgebakend project", "Een duidelijk begin, een duidelijk eind en een meetbaar resultaat. Geen vaste rol."),
+STEPS = [
+    ("handshake", "Kennismaken", "We bespreken waar je staat en waar je omzet laat liggen."),
+    ("magnifying-glass", "Scherp in beeld", "Waarom blijven resultaten achter? De vraag achter de vraag."),
+    ("path", "Afgebakend project", "Duidelijk begin, duidelijk eind, meetbaar resultaat."),
     ("key", "Overdragen", "Wat we samen opbouwen, blijft werken als ik vertrek."),
 ]
 
-AANPAK = f"""
-<section class="pagehead"><div class="wrap"><h1 class="rv">Aanpak</h1>
-<p class="lead rv">Geen vaste rol. Wel een helder doel. Zo verloopt een traject.</p></div></section>
+FLOWLINE = '<svg class="flowline" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 0C40 120 66 220 58 330S30 520 46 640 70 820 50 1000"/></svg>'
+
+HOME = f"""
+<section class="hero" data-dark><div class="hero-bg"><img src="img/hero-pad.webp" alt="" aria-hidden="true" fetchpriority="high"></div>
+<div class="wrap hero-in">
+<div class="hero-txt"><p class="eyebrow">/ Commerciële regie voor het mkb</p>
+<h1 data-split>Waar laat jij <em>omzet liggen?</em></h1>
+<p class="lead">Ik breng scherp in beeld waarom commerciële resultaten achterblijven en zorg dat ze structureel verbeteren.</p>
+<div class="acts">{KENNIS}<a class="ghost" href="#herken">Herken je dit? {icon('arrow-down')}</a></div></div>
+<div class="hero-ui" aria-hidden="true">
+{feed("Waar omzet blijft liggen", "Scan", [("user-circle", "Signaal", "Ondernemer is de hoofdverkoper"), ("arrows-clockwise", "Signaal", "Nieuwe business blijft uit"), ("battery-low", "Signaal", "Energie naar kansen zonder resultaat"), ("chart-line-down", "Signaal", "Omzet groeit, rendement niet")])}
+<div class="ui ui-next"><p class="mono">Clearpath · volgende stap</p><p class="ui-t">Focus, structuur en regie in je commercie</p>
+<svg class="chart sm" viewBox="0 0 240 60"><path class="line" pathLength="1" d="M0 52C40 50 60 44 90 40S140 30 170 20 220 8 240 6"/></svg></div>
+</div></div>
+<div class="wrap stats">
+<div><b><span data-count="20">20</span>+</b><p>jaar aan tafel met ondernemers en zakelijk leiders</p></div>
+<div><b>CFP®</b><p>Certified Financial Planner, commercieel én financieel</p></div>
+<div><b>1</b><p>helder doel per project, met een meetbaar resultaat</p></div>
+</div></section>
+
+<div class="flow">{FLOWLINE}
+<section class="sec" id="herken"><div class="wrap old">
+<div class="rv"><p class="eyebrow">/ Herken je dit?</p>
+<h2 class="h2">Zo laten de meeste ondernemers <em>omzet liggen.</em></h2>
+<p class="sub">Niet door de markt, maar door wat er binnen gebeurt.</p>
+<ol class="nums">{"".join(f'<li><span>{i + 1:02d}</span><p><b>{a}</b> {b}</p></li>' for i, (a, b) in enumerate(HERKEN))}</ol></div>
+<div class="oldcard rv" data-dark aria-hidden="true"><p class="mono row"><span>Het oude patroon</span><span>Eén paar schouders</span></p>
+<p class="oldtitle">ALLES OP<br>JOUW<br>SCHOUDERS.</p>
+<div class="stack">{"".join(f'<span style="--i:{i}">{w}<small>jij</small></span>' for i, w in enumerate(["Verkoop", "Acquisitie", "Salesteam", "Marges", "Cijfers"]))}</div></div>
+</div></section>
+
+<section class="sec"><div class="wrap"><p class="statement" data-words><b>Het ligt zelden aan de markt.</b> Wanneer commerciële resultaten achterblijven, ligt de oorzaak meestal dichter bij huis. Het ontbreekt aan focus, structuur en regie. Mijn rol is niet die van extra verkoper: ik zorg dat je commerciële organisatie werkt, ook zonder mij.</p></div></section>
 
 <section class="sec"><div class="wrap">
-<ol class="steps">{"".join(f'<li class="rv">{icon(i)}<h3>{t}</h3><p>{d}</p></li>' for i, t, d in STAPPEN)}</ol>
-</div></section>
+<div class="rv"><p class="eyebrow">/ Diensten</p><h2 class="h2">Breng het in beeld. <em>Los het structureel op.</em></h2>
+<p class="sub">Drie manieren waarop ik ondernemers help, elk met een helder doel.</p></div>
+<div class="rv tabwrap">{TABS}</div></div></section>
+</div>
+{MARQ}
+<div class="flow">
+<section class="sec"><div class="wrap">
+<div class="rv center"><p class="eyebrow">/ Aanpak</p><h2 class="h2">Geen vaste rol. <em>Wel een helder doel.</em></h2></div>
+<ol class="route">{"".join(f'<li class="rv">{icon(i)}<h3>{t}</h3><p>{d}</p></li>' for i, t, d in STEPS)}</ol>
+<p class="center rv"><a class="arrow" href="aanpak.html">Bekijk de hele aanpak {icon('arrow-right')}</a></p></div></section>
 
-<section class="sec wide"><div class="wrap"><figure class="rv band"><img src="img/pad-heuvels.webp" alt="Weg die door een heuvellandschap slingert" loading="lazy">
-<figcaption>Rendement, rust en waarde van de onderneming.</figcaption></figure></div></section>
+<section class="sec"><div class="wrap">
+<div class="rv"><h2 class="h2">Wat groei <em>werkelijk oplevert.</em></h2></div>
+<div class="bento">
+<div class="tile rv"><h3>Rendement</h3><p>Groei die je terugziet in je marge, niet alleen in je omzet.</p>
+<div class="ui in-tile"><p class="ui-h"><span>Omzet en rendement</span></p>{CHART}</div></div>
+<div class="tile soft rv"><h3>Rust</h3><p>Een commerciële organisatie die werkt, ook als jij er niet bovenop zit.</p>
+<div class="floaters"><span class="ui chip-ui">{CHECK}Salesproces staat</span><span class="ui chip-ui">{CHECK}Team weet wat te doen</span><span class="ui chip-ui">{CHECK}Jij stuurt op hoofdlijnen</span></div></div>
+<div class="tile dark rv" data-dark><h3>Waarde</h3><p class="quote">Wat we samen opbouwen, blijft werken als ik vertrek.</p><p>Een onderneming die minder van jou afhangt, is meer waard.</p></div>
+</div></div></section>
 
-<section class="sec"><div class="wrap two">
-<div class="rv"><h2 class="h2">Waarom afgebakend?</h2><p>Een project met een begin en een eind dwingt tot focus. Je weet vooraf wat je mag verwachten en achteraf wat het heeft opgeleverd.</p></div>
-<div class="rv"><h2 class="h2">En daarna?</h2><p>Gaat het vraagstuk dieper, over marges, financiering of de toekomst van je onderneming? Dan blijf ik een betrokken gesprekspartner.</p></div>
-</div></section>
+<section class="sec"><div class="wrap peter rv">
+<div class="avatar" aria-hidden="true">PvO</div>
+<blockquote><p>“Omzet is waar het begint, niet waar het ophoudt. Het gaat om wat groei werkelijk oplevert: in rendement, in rust en in waarde van de onderneming.”</p>
+<footer><b>Peter van Ooijen CFP®</b><span>Ondernemer, commercieel en financieel</span></footer></blockquote>
+<a class="arrow" href="over.html">Meer over Peter {icon('arrow-right')}</a></div></section>
+</div>
 {CTA}"""
 
-OVER = f"""
-<section class="pagehead"><div class="wrap"><h1 class="rv">Peter van Ooijen CFP®</h1>
-<p class="lead rv">Ondernemer, commercieel en financieel.</p></div></section>
+SVC = [
+    ("regie", "Regie", "c1", "Commerciële regie", "Focus, structuur en regie, zodat groei niet meer van jou alleen afhangt.",
+     "Wanneer commerciële resultaten achterblijven, ontbreekt het meestal aan focus, structuur en regie. Ik breng scherp in beeld waar het knelt en zorg dat het structureel verbetert. Ik ben geen extra verkoper: ik zorg dat je commerciële organisatie werkt, ook zonder mij.",
+     [("Jij bent niet langer de hoofdverkoper", "Het commerciële werk rust niet meer op jouw schouders."),
+      ("Energie naar kansen die renderen", "Minder tijd aan kansen die uiteindelijk weinig opleveren."),
+      ("Grip op je salesmensen", "De juiste mensen op de juiste plek, met een helder doel.")], UI_REGIE),
+    ("klanten", "Klanten", "c2", "Nieuwe klanten vinden", "Nieuwe klanten vinden begint vóór het eerste gesprek.",
+     "Bedrijven groeien, investeren, breiden uit of krijgen nieuwe behoeften. Juist daar ontstaan commerciële kansen. Met slimme tools en een eigen aanpak ontdek ik welke marktontwikkelingen kansen bieden voor jouw onderneming.",
+     [("Marktontwikkelingen in beeld", "Ik ontdek welke ontwikkelingen kansen bieden voor jou."),
+      ("Kansen gekwalificeerd", "Alleen de kansen die echt bij je onderneming passen."),
+      ("De juiste beslissers", "Benaderd met een concrete aanleiding om in gesprek te gaan.")], UI_KLANT),
+    ("financieel", "Financieel", "c3", "Commercieel en financieel", "Omzet is waar het begint, niet waar het ophoudt.",
+     "Regelmatig blijkt een commercieel vraagstuk dieper te gaan: over marges en financiering, over strategische keuzes of over de toekomst van de onderneming. Ook dan blijf ik een betrokken gesprekspartner.",
+     [("Marges en rendement", "Groei die je terugziet in wat het werkelijk oplevert."),
+      ("Financiering", "Een gesprekspartner die de cijfers achter de commercie begrijpt."),
+      ("Strategie en toekomst", "Keuzes die bijdragen aan de waarde van je onderneming.")], UI_FIN),
+]
 
-<section class="sec split"><div class="wrap split-in">
+
+def agent(s):
+    key, label, col, h, lead, txt, feats, ui = s
+    return f"""<section class="agent" id="{key}"><div class="wrap agent-in">
+<p class="dot {col}">{label}</p>
+<div><div class="rv"><h2 class="h2">{h}</h2><p class="sub">{lead}</p><p class="body">{txt}</p></div>
+<div class="panel {col} rv">{ui}</div>
+<dl class="feats">{"".join(f'<div class="rv"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in feats)}</dl></div>
+</div></section>"""
+
+
+DIENSTEN = head("Diensten", "Drie bouwstenen. <em>Eén helder doel.</em>",
+                "Commerciële regie, nieuwe klanten vinden en commercieel én financieel sparren. Altijd gericht op rendement, rust en waarde.") + \
+    f'<div class="flow">{FLOWLINE}{"".join(agent(s) for s in SVC)}</div>' + CTA
+
+AANPAK_STEPS = [
+    ("Kennismaken", "We bespreken waar je staat, wat je herkent en waar de grootste kansen liggen. Vrijblijvend en meteen concreet."),
+    ("Scherp in beeld", "Ik zoek de vraag achter de vraag. Meestal ligt de oorzaak dichter bij huis: focus, structuur en regie."),
+    ("Afgebakend project", "Een duidelijk begin, een duidelijk eind en een meetbaar resultaat. Geen vaste rol, wel een helder doel."),
+    ("Overdracht", "Je commerciële organisatie draait zelfstandig. Gaat de vraag dieper, over marges of financiering? Dan blijf ik betrokken."),
+]
+
+AANPAK = head("Aanpak", "Geen vaste rol. <em>Wel een helder doel.</em>", "Zo verloopt een traject, van eerste gesprek tot overdracht.") + f"""
+<div class="flow">{FLOWLINE}<section class="sec"><div class="wrap">
+<ol class="route big">{"".join(f'<li class="rv"><span class="mono">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(AANPAK_STEPS))}</ol></div></section>
+<section class="sec"><div class="wrap"><p class="statement" data-words><b>Waarom afgebakend?</b> Een project met een begin en een eind dwingt tot focus. Je weet vooraf wat je mag verwachten en achteraf wat het heeft opgeleverd. Wat we samen opbouwen, blijft werken als ik vertrek.</p></div></section>
+<section class="sec"><div class="wrap"><figure class="band rv"><img src="img/pad-heuvels.webp" alt="Weg die door een heuvellandschap slingert" loading="lazy"><figcaption>Rendement, rust en waarde van de onderneming.</figcaption></figure></div></section>
+</div>{CTA}"""
+
+OVER = head("Over Peter", "Peter van Ooijen <em>CFP®</em>", "Ondernemer, commercieel en financieel. Ruim twintig jaar aan tafel met ondernemers en zakelijk leiders.") + f"""
+<div class="flow">{FLOWLINE}<section class="sec"><div class="wrap split">
 <figure class="rv"><img src="img/vergaderruimte.webp" alt="Lichte vergaderruimte met grote ramen" loading="lazy"></figure>
-<div class="rv">
-<p>Ruim twintig jaar zit ik aan tafel met ondernemers en zakelijk leiders. Over hun commercie, hun cijfers en de keuzes die ertoe doen. Als ondernemer weet ik hoe het is wanneer alles op jouw schouders rust.</p>
-<p>Mijn kracht zit in de combinatie: commercieel scherp, financieel onderlegd en altijd op zoek naar de vraag achter de vraag.</p>
-<p class="quote">Omzet is waar het begint, niet waar het ophoudt.</p>
-<p>Het gaat om wat groei werkelijk oplevert: in rendement, in rust en in waarde van de onderneming.</p>
-<a class="link" href="{LINKEDIN}" rel="noopener" target="_blank">Meer over mij op LinkedIn {icon('arrow-up-right')}</a></div>
-</div></section>
+<div class="rv"><h2 class="h2">De vraag <em>achter de vraag.</em></h2>
+<p class="body">Ruim twintig jaar zit ik aan tafel met ondernemers en zakelijk leiders. Over hun commercie, hun cijfers en de keuzes die ertoe doen. Als ondernemer weet ik hoe het is wanneer alles op jouw schouders rust.</p>
+<p class="body">Mijn kracht zit in de combinatie: commercieel scherp, financieel onderlegd en altijd op zoek naar de vraag achter de vraag.</p>
+<a class="arrow" href="{LINKEDIN}" rel="noopener" target="_blank">Meer over mij op LinkedIn {icon('arrow-up-right')}</a></div></div></section>
+<section class="sec"><div class="wrap"><div class="bento three">
+<div class="tile dark rv" data-dark>{icon('briefcase')}<h3>Ondernemer</h3><p>Weet hoe het is wanneer alles op jouw schouders rust.</p></div>
+<div class="tile rv">{icon('chart-line-up')}<h3>Commercieel</h3><p>Scherp op focus, structuur en regie in je verkoop.</p></div>
+<div class="tile soft rv">{icon('calculator')}<h3>Financieel</h3><p>Certified Financial Planner, thuis in marges en financiering.</p></div></div></div></section>
+<section class="sec"><div class="wrap"><p class="statement" data-words><b>Omzet is waar het begint, niet waar het ophoudt.</b> Het gaat om wat groei werkelijk oplevert: in rendement, in rust en in waarde van de onderneming.</p></div></section>
+</div>{CTA}"""
 
-<section class="sec"><div class="wrap trio">
-<div class="rv">{icon('briefcase')}<h3>Ondernemer</h3><p>Weet hoe het is wanneer alles op jouw schouders rust.</p></div>
-<div class="rv">{icon('chart-line-up')}<h3>Commercieel</h3><p>Scherp op focus, structuur en regie in je verkoop.</p></div>
-<div class="rv">{icon('calculator')}<h3>Financieel</h3><p>Certified Financial Planner, thuis in marges en financiering.</p></div>
-</div></section>
-{CTA}"""
-
-CONTACT = f"""
-<section class="pagehead"><div class="wrap"><h1 class="rv">Kennismaken</h1>
-<p class="lead rv">Waar laat jij omzet liggen? Laten we het onderzoeken. Plan direct een moment of neem contact op zoals het jou uitkomt.</p></div></section>
-
+CONTACT = head("Kennismaken", "Laten we het <em>onderzoeken.</em>", "Plan direct een moment in de agenda, of neem contact op zoals het jou uitkomt.") + f"""
 <section class="sec"><div class="wrap contact">
 <div class="ways rv">
-<a href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')}<span><b>WhatsApp</b>{TEL_TXT}</span></a>
-<a href="tel:{TEL}">{icon('phone')}<span><b>Bel me</b>{TEL_TXT}</span></a>
-<a href="mailto:{MAIL}">{icon('envelope-simple')}<span><b>E-mail</b>{MAIL}</span></a>
-<a href="{LINKEDIN}" rel="noopener" target="_blank">{icon('linkedin-logo')}<span><b>LinkedIn</b>Peter van Ooijen</span></a>
+<a href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')}<span><b>WhatsApp</b>{TEL_TXT}</span>{icon('arrow-up-right')}</a>
+<a href="tel:{TEL}">{icon('phone')}<span><b>Bel me</b>{TEL_TXT}</span>{icon('arrow-up-right')}</a>
+<a href="mailto:{MAIL}">{icon('envelope-simple')}<span><b>E-mail</b>{MAIL}</span>{icon('arrow-up-right')}</a>
+<a href="{LINKEDIN}" rel="noopener" target="_blank">{icon('linkedin-logo')}<span><b>LinkedIn</b>Peter van Ooijen</span>{icon('arrow-up-right')}</a>
 </div>
-<div class="cal rv" id="plannen"><div class="calendly-inline-widget" data-url="{CAL}?hide_gdpr_banner=1&primary_color=2f7f7b" style="min-width:300px;height:700px"></div>
-<noscript><a class="btn" href="{CAL}">Plan een kennismaking</a></noscript></div>
+<div class="cal rv" id="plannen"><div class="calendly-inline-widget" data-url="{CAL}?hide_gdpr_banner=1&primary_color=2f7f7b" style="min-width:300px;height:720px"></div>
+<noscript><a class="pill" href="{CAL}"><span>Plan een kennismaking</span></a></noscript></div>
 </div></section>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>"""
 
@@ -201,11 +271,13 @@ PAGES = {
 }
 
 if __name__ == "__main__":
+    import hashlib
+    VER = hashlib.md5((ROOT / "css/site.css").read_bytes() + (ROOT / "js/site.js").read_bytes()).hexdigest()[:8]
     (ROOT / "img" / "mark.svg").write_text(MARK.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
     for slug, (t, d, b) in PAGES.items():
         html = page(slug, t, d, b)
         assert not re.search("[\u2014\u2013]", html), f"em/en dash in {slug}"
-        for ref in re.findall(r'(?:href|src)="([^"#:]+\.(?:html|webp|css|js|svg))', html):
+        for ref in re.findall(r'(?:href|src)="([^"#:?]+\.(?:html|webp|css|js|svg))', html):
             assert (ROOT / ref).exists() or ref.endswith(".html") and ref[:-5] in PAGES, f"{slug}: missing {ref}"
         (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
-    print("built", len(PAGES), "pages")
+    print("built", len(PAGES), "pages, v", VER)
