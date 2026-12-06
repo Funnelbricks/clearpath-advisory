@@ -57,9 +57,10 @@ def page(slug, title, desc, body):
 <div><h4>Contact</h4><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><p class="addr">Merel 46<br>Bodegraven</p></div>
 </div>
 <div class="wrap legal"><span>&copy; {YEAR} Clearpath Advisory · KvK 61308692</span>
-<nav class="legal-links" aria-label="Juridisch">{"".join(f'<a href="{s}.html">{LEGAL[s][0]}</a>' for s in LEGAL)}</nav>
+<nav class="legal-links" aria-label="Juridisch">{"".join(f'<a href="{s}.html">{LEGAL[s][0]}</a>' for s in LEGAL)}<button type="button" data-cookie-open>Cookies</button></nav>
 <a class="powered" href="https://funnelbricks.com" rel="noopener" target="_blank">Powered by <img src="img/funnelbricks.svg" alt="" width="18" height="18"><b>Funnelbricks</b></a></div></footer>
 </div>
+<div class="cookie" data-cookie role="dialog" aria-label="Cookies" hidden><p><b>Cookies</b> Deze site gebruikt zelf geen tracking. Alleen de online agenda (Calendly) plaatst cookies, en die laden we pas na jouw akkoord. <a href="privacy.html">Privacyverklaring</a></p><div><button type="button" class="cbtn" data-consent="no">Weigeren</button><button type="button" class="cbtn on" data-consent="yes">Akkoord</button></div></div>
 <script src="js/en.js?v={VER}" defer></script><script src="js/site.js?v={VER}" defer></script></body></html>"""
 
 
@@ -311,7 +312,7 @@ CONTACT = f"""
 <div class="who"><img class="avatar sm" src="img/peter.webp" alt="Peter van Ooijen" width="52" height="52"><span><b>Peter van Ooijen CFP®</b>Ondernemer, commercieel en financieel</span></div>
 </div>
 <div class="book" id="plannen"><div class="book-h"><span><b>Plan je kennismaking</b><small>30 minuten · online agenda</small></span><em class="st live">Agenda open</em></div>
-<div class="calendly-inline-widget" data-url="{CAL}/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=2f7f7b" style="min-width:280px;height:640px"></div>
+<div class="calendly-inline-widget" data-url="{CAL}/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=2f7f7b" style="min-width:280px;height:640px"><div class="cal-gate"><i class="ph ph-calendar-blank" aria-hidden="true"></i><p><b>De agenda draait via Calendly.</b> Calendly plaatst cookies. Geef toestemming om de agenda hier te laden, of open hem in een nieuw tabblad.</p><button type="button" class="pill" data-consent="yes"><span>Agenda laden</span><b>{icon('arrow-down')}</b></button><a class="arrow" href="{CAL}/30min" target="_blank" rel="noopener">Open in Calendly {icon('arrow-up-right')}</a></div></div>
 <noscript><a class="pill" href="{CAL}"><span>Plan een kennismaking</span></a></noscript></div>
 </div></section>
 
@@ -350,8 +351,7 @@ CONTACT = f"""
 <div class="rv"><p class="eyebrow">/ Vragen</p><h2 class="h2">Goed om te <em>weten.</em></h2></div>
 <div class="rv">{"".join(f'<details><summary>{q}{icon("plus")}</summary><p>{a}</p></details>' for q, a in FAQ)}</div>
 </div></section>
-</div>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>"""
+</div>"""
 
 YEAR = 2026
 LEGAL = {  # slug -> (title, source body in legal/, original source)

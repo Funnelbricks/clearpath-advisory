@@ -243,3 +243,20 @@ document.querySelectorAll('[data-swap]').forEach(card => {
     else if (!e.isIntersecting) stop();
   }, { threshold: .5 }).observe(card);
 });
+
+// Cookie consent: the site itself sets no tracking; only the Calendly embed is gated behind consent
+(() => {
+  const bar = document.querySelector('[data-cookie]');
+  const get = () => { try { return localStorage.consent; } catch (e) { return null; } };
+  const loadCal = () => {
+    if (!document.querySelector('.calendly-inline-widget') || window.Calendly) return;
+    document.querySelectorAll('.cal-gate').forEach((g) => g.remove());
+    const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
+    document.body.appendChild(sc);
+  };
+  const set = (v) => { try { localStorage.consent = v; } catch (e) {} bar.hidden = true; if (v === 'yes') loadCal(); };
+  document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => set(b.dataset.consent)));
+  document.querySelectorAll('[data-cookie-open]').forEach((b) => b.addEventListener('click', () => { bar.hidden = false; }));
+  const c = get();
+  if (c === 'yes') loadCal(); else if (!c) bar.hidden = false;
+})();

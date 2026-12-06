@@ -580,3 +580,20 @@ img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--s
 .slide-vis{min-height:300px}
 .slide-vis .ui{right:14px;left:14px;bottom:14px;width:auto}
 }
+
+/* cookie notice */
+.cookie{position:fixed;left:16px;bottom:16px;z-index:60;width:min(440px,calc(100% - 32px));display:grid;gap:14px;padding:18px 18px 16px;border-radius:14px;background:var(--dark);color:rgb(255 255 255/.75);font-size:14px;line-height:1.5;box-shadow:0 0 0 1px rgb(255 255 255/.08),0 24px 60px -16px rgb(0 0 0/.5);animation:fadeup .5s var(--ease)}
+.cookie[hidden]{display:none}
+.cookie b{display:block;color:#fff;font-weight:500;margin-bottom:2px}
+.cookie a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.cookie div{display:flex;gap:8px;justify-content:flex-end}
+.cbtn{font:500 14px/1 var(--head);padding:11px 18px;border-radius:999px;border:1px solid rgb(255 255 255/.2);background:none;color:#fff;cursor:pointer;transition:background .2s}
+.cbtn:hover{background:rgb(255 255 255/.08)}
+.cbtn.on{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.legal-links button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:rgb(255 255 255/.7);background:none;border:0;padding:0;cursor:pointer}
+.legal-links button:hover{color:var(--mint)}
+.cal-gate{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:32px;color:var(--muted)}
+.cal-gate>i{font-size:40px;color:var(--teal)}
+.cal-gate p{max-width:38ch}
+.cal-gate p b{display:block;color:var(--ink);font-weight:500}
+.cal-gate .pill{border:0;cursor:pointer;font:inherit}

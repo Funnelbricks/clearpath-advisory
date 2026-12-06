@@ -291,5 +291,13 @@
 "Nederland": "Nederland",
 "United Kingdom": "United Kingdom",
 "Clearpath Advisory, handelsnaam van P. van Ooijen.": "Clearpath Advisory, trade name of P. van Ooijen.",
-"KvK 61308692, Merel 46, Bodegraven.": "Chamber of Commerce 61308692, Merel 46, Bodegraven, the Netherlands."
+"KvK 61308692, Merel 46, Bodegraven.": "Chamber of Commerce 61308692, Merel 46, Bodegraven, the Netherlands.",
+"Cookies": "Cookies",
+"Weigeren": "Decline",
+"Akkoord": "Accept",
+"Deze site gebruikt zelf geen tracking. Alleen de online agenda (Calendly) plaatst cookies, en die laden we pas na jouw akkoord.": "This site does no tracking of its own. Only the online calendar (Calendly) sets cookies, and it only loads after you agree.",
+"De agenda draait via Calendly.": "The calendar runs on Calendly.",
+"Calendly plaatst cookies. Geef toestemming om de agenda hier te laden, of open hem in een nieuw tabblad.": "Calendly sets cookies. Give consent to load the calendar here, or open it in a new tab.",
+"Agenda laden": "Load calendar",
+"Open in Calendly": "Open in Calendly"
 }
