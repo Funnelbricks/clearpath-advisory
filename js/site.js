@@ -17,6 +17,30 @@ const navIO = new IntersectionObserver((es) => {
 }, { rootMargin: '-40px 0px -' + (innerHeight - 42) + 'px 0px' });
 $$('[data-dark]').forEach((el) => navIO.observe(el));
 
+// Solid bar once the page has scrolled past the top (sentinel, no scroll listener)
+const sentinel = document.createElement('div');
+sentinel.style.cssText = 'position:absolute;top:0;height:40px;width:1px';
+document.body.prepend(sentinel);
+new IntersectionObserver(([e]) => nav.classList.toggle('stuck', !e.isIntersecting)).observe(sentinel);
+
+// Contact quick check: tick what you recognise, ring + verdict update
+$$('[data-quiz]').forEach((q) => {
+  const opts = $$('.opt', q), ring = q.querySelector('.val'), score = q.querySelector('[data-score]'), verdict = q.querySelector('[data-verdict]');
+  const msg = ['Tik aan wat je herkent.',
+    'Eén signaal. Vaak het topje van de ijsberg.',
+    'Twee signalen. Daar ligt waarschijnlijk omzet op tafel.',
+    'Drie signalen. Tijd om het scherp in beeld te brengen.',
+    'Vier signalen. Een kennismaking is de moeite waard.',
+    'Alle vijf. Laten we het onderzoeken.'];
+  opts.forEach((o) => o.addEventListener('click', () => {
+    o.setAttribute('aria-pressed', o.getAttribute('aria-pressed') !== 'true');
+    const n = opts.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
+    score.textContent = n;
+    ring.style.strokeDashoffset = 100 - n * 20;
+    verdict.textContent = msg[n];
+  }));
+});
+
 // Headline word-by-word blur-in
 $$('[data-split]').forEach((h) => {
   let i = 0;

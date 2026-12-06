@@ -49,7 +49,8 @@ def page(slug, title, desc, body):
 <div><h4>Pagina's</h4>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</div>
 <div><h4>Diensten</h4><a href="diensten.html#regie">Commerciële regie</a><a href="diensten.html#klanten">Nieuwe klanten vinden</a><a href="diensten.html#financieel">Commercieel en financieel</a></div>
 <div><h4>Contact</h4><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
-</div><div class="wrap legal"><span>&copy; Clearpath Advisory</span><span>Commercieel en financieel</span></div></footer>
+</div><div class="wrap legal"><span>&copy; Clearpath Advisory</span>
+<a class="powered" href="https://funnelbricks.com" rel="noopener" target="_blank">Powered by <img src="img/funnelbricks.svg" alt="" width="18" height="18"><b>Funnelbricks</b></a></div></footer>
 </div>
 <script src="js/site.js?v={VER}" defer></script></body></html>"""
 
@@ -63,7 +64,7 @@ def head(eyebrow, h1, lead):
 CTA = f"""<section class="cta-wrap"><div class="cta" data-dark>
 <p class="eyebrow">/ Jouw volgende stap</p>
 <h2>Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></h2>
-<p>Plan een kennismaking. Vrijblijvend, en we maken het meteen concreet.</p>
+<p>Plan een kennismaking van 30 minuten. We maken het meteen concreet.</p>
 <div class="acts">{KENNIS}<a class="ghost" href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')} WhatsApp</a><a class="ghost" href="tel:{TEL}">{icon('phone')} Bel me</a></div>
 </div></section>"""
 
@@ -222,7 +223,7 @@ DIENSTEN = head("Diensten", "Drie bouwstenen. <em>Eén helder doel.</em>",
     f'<div class="flow">{FLOWLINE}{"".join(agent(s) for s in SVC)}</div>' + CTA
 
 AANPAK_STEPS = [
-    ("Kennismaken", "We bespreken waar je staat, wat je herkent en waar de grootste kansen liggen. Vrijblijvend en meteen concreet."),
+    ("Kennismaken", "We bespreken waar je staat, wat je herkent en waar de grootste kansen liggen. Meteen concreet."),
     ("Scherp in beeld", "Ik zoek de vraag achter de vraag. Meestal ligt de oorzaak dichter bij huis: focus, structuur en regie."),
     ("Afgebakend project", "Een duidelijk begin, een duidelijk eind en een meetbaar resultaat. Geen vaste rol, wel een helder doel."),
     ("Overdracht", "Je commerciële organisatie draait zelfstandig. Gaat de vraag dieper, over marges of financiering? Dan blijf ik betrokken."),
@@ -249,17 +250,69 @@ OVER = head("Over Peter", "Peter van Ooijen <em>CFP®</em>", "Ondernemer, commer
 <section class="sec"><div class="wrap"><p class="statement" data-words><b>Omzet is waar het begint, niet waar het ophoudt.</b> Het gaat om wat groei werkelijk oplevert: in rendement, in rust en in waarde van de onderneming.</p></div></section>
 </div>{CTA}"""
 
-CONTACT = head("Kennismaken", "Laten we het <em>onderzoeken.</em>", "Plan direct een moment in de agenda, of neem contact op zoals het jou uitkomt.") + f"""
-<section class="sec"><div class="wrap contact">
+EXPECT = [
+    ("map-pin", "Waar je nu staat", "Je vertelt waar het knelt. Ik luister naar wat je herkent en waar je omzet laat liggen."),
+    ("magnifying-glass", "De vraag achter de vraag", "We kijken of de oorzaak ligt bij focus, structuur of regie. Meestal ligt die dichter bij huis dan de markt."),
+    ("path", "Een concrete eerste stap", "Je gaat weg met een helder beeld van wat een afgebakend project voor jou kan opleveren."),
+]
+FAQ = [
+    ("Ben jij een extra verkoper?", "Nee. Mijn rol is niet die van extra verkoper. Ik zorg dat je commerciële organisatie werkt, ook zonder mij."),
+    ("Hoe ziet een traject eruit?", "Ik werk in afgebakende projecten, met een duidelijk begin, een duidelijk eind en een meetbaar resultaat. Geen vaste rol, wel een helder doel."),
+    ("Voor wie werk je?", "Voor ondernemers en zakelijk leiders in het mkb die merken dat hun commerciële resultaten achterblijven."),
+    ("En als de vraag dieper gaat dan commercie?", "Dan blijf ik een betrokken gesprekspartner, commercieel en financieel: over marges, financiering, strategische keuzes of de toekomst van je onderneming."),
+    ("Hoe lang duurt de kennismaking?", "Een half uur. Je kiest zelf een moment in de agenda hierboven, of neemt contact op via WhatsApp, telefoon of e-mail."),
+]
+
+CONTACT = f"""
+<section class="hero chero" data-dark><div class="hero-bg"><img src="img/hero-pad.webp" alt="" aria-hidden="true" fetchpriority="high"></div>
+<div class="wrap chero-in">
+<div class="hero-txt"><p class="eyebrow">/ Kennismaken</p>
+<h1 data-split>Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></h1>
+<p class="lead">Een gesprek van 30 minuten met Peter van Ooijen. We kijken samen waar je omzet laat liggen en wat de eerste stap is.</p>
+<ul class="proof"><li>{icon('clock')}30 minuten, op een moment dat jou uitkomt</li><li>{icon('seal-check')}Certified Financial Planner (CFP®)</li><li>{icon('handshake')}Ruim twintig jaar aan tafel met ondernemers</li></ul>
+<div class="who"><span class="avatar sm" aria-hidden="true">PvO</span><span><b>Peter van Ooijen CFP®</b>Ondernemer, commercieel en financieel</span></div>
+</div>
+<div class="book" id="plannen"><div class="book-h"><span><b>Plan je kennismaking</b><small>30 minuten · online agenda</small></span><em class="tag live">Agenda open</em></div>
+<div class="calendly-inline-widget" data-url="{CAL}/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=2f7f7b" style="min-width:280px;height:640px"></div>
+<noscript><a class="pill" href="{CAL}"><span>Plan een kennismaking</span></a></noscript></div>
+</div></section>
+
+<div class="flow">
+<section class="sec"><div class="wrap quiz rv" data-quiz>
+<div><p class="eyebrow">/ Snelle check</p><h2 class="h2">Hoeveel van deze <em>herken jij?</em></h2>
+<p class="sub">Tik aan wat bij jouw onderneming past.</p>
+<div class="opts">{"".join(f'<button type="button" class="opt" aria-pressed="false"><i class="ph ph-check"></i><span><b>{a}</b> {b}</span></button>' for a, b in HERKEN)}</div></div>
+<div class="meter" data-dark><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" pathLength="100"/></svg>
+<p class="score"><b data-score>0</b>/5</p>
+<p class="verdict" data-verdict aria-live="polite">Tik aan wat je herkent.</p>
+<a class="pill" href="#plannen"><span>Plan je kennismaking</span><b>{icon('arrow-up-right')}</b></a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="rv"><p class="eyebrow">/ Het gesprek</p><h2 class="h2">Wat je van 30 minuten <em>mag verwachten.</em></h2></div>
+<div class="expect">{"".join(f'<div class="rv"><span class="mono">{i + 1:02d}</span>{icon(ic)}<h3>{t}</h3><p>{d}</p></div>' for i, (ic, t, d) in enumerate(EXPECT))}</div>
+</div></section>
+
+<section class="sec"><div class="wrap peter rv">
+<div class="avatar" aria-hidden="true">PvO</div>
+<blockquote><p>“Mijn rol is niet die van extra verkoper. Ik zorg dat je commerciële organisatie werkt, ook zonder mij.”</p>
+<footer><b>Peter van Ooijen CFP®</b><span>Ondernemer, commercieel en financieel</span></footer></blockquote>
+<a class="arrow" href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn {icon('arrow-up-right')}</a></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="rv"><h2 class="h2">Liever direct <em>contact?</em></h2></div>
 <div class="ways rv">
 <a href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')}<span><b>WhatsApp</b>{TEL_TXT}</span>{icon('arrow-up-right')}</a>
 <a href="tel:{TEL}">{icon('phone')}<span><b>Bel me</b>{TEL_TXT}</span>{icon('arrow-up-right')}</a>
 <a href="mailto:{MAIL}">{icon('envelope-simple')}<span><b>E-mail</b>{MAIL}</span>{icon('arrow-up-right')}</a>
 <a href="{LINKEDIN}" rel="noopener" target="_blank">{icon('linkedin-logo')}<span><b>LinkedIn</b>Peter van Ooijen</span>{icon('arrow-up-right')}</a>
-</div>
-<div class="cal rv" id="plannen"><div class="calendly-inline-widget" data-url="{CAL}?hide_gdpr_banner=1&primary_color=2f7f7b" style="min-width:300px;height:720px"></div>
-<noscript><a class="pill" href="{CAL}"><span>Plan een kennismaking</span></a></noscript></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap faq">
+<div class="rv"><p class="eyebrow">/ Vragen</p><h2 class="h2">Goed om te <em>weten.</em></h2></div>
+<div class="rv">{"".join(f'<details><summary>{q}{icon("plus")}</summary><p>{a}</p></details>' for q, a in FAQ)}</div>
 </div></section>
+</div>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>"""
 
 PAGES = {
