@@ -162,9 +162,9 @@ HOME = f"""
 <circle class="runner" r="5"/>
 </svg>
 <span class="issue" style="--x:14%;--y:30%;--d:0s">Jij bent de hoofdverkoper</span>
-<span class="issue" style="--x:52%;--y:12%;--d:.35s">Geen nieuwe klanten</span>
+<span class="issue" style="--x:48%;--y:12%;--d:.35s">Geen nieuwe klanten</span>
 <span class="issue" style="--x:30%;--y:66%;--d:.7s">Energie lekt weg</span>
-<span class="issue" style="--x:62%;--y:58%;--d:1.05s">Rendement blijft achter</span>
+<span class="issue" style="--x:56%;--y:58%;--d:1.05s">Rendement blijft achter</span>
 {"".join(f'<span class="node" data-at="{a}" style="--d:{d}s"><b></b><span>{w}</span></span>' for a, d, w in ((.3, .5, "Focus"), (.58, 1.1, "Structuur"), (.84, 1.7, "Regie")))}
 </div>
 <div class="story-f">

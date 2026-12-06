@@ -523,7 +523,7 @@ img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--s
 .story.reset *{transition-duration:.35s!important;transition-delay:0s!important}
 @media (max-width:760px){
 .story-h .st{display:none}
-.issue{font-size:11px;padding:4px 9px 4px 7px}
+.issue{font-size:11px;padding:4px 9px 4px 7px;max-width:44%;white-space:normal;line-height:1.2}
 .story-f{grid-template-columns:minmax(0,1fr)}
 .res{width:100%}
 }
