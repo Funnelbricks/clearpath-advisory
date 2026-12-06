@@ -47,12 +47,17 @@ def page(slug, title, desc, body):
 {pill("Kennismaken", "contact.html#plannen", "sm")}
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></div></header>
 <main>{body}</main>
-<footer><div class="wrap foot">
-<div>{LOGO}<p>Commerciële en financiële regie voor het mkb. Projecten met een duidelijk begin, eind en meetbaar resultaat.</p></div>
-<div><h4>Pagina's</h4>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</div>
+<footer class="site-foot" data-dark>
+<div class="wrap foot-cta"><p class="foot-big">Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></p>{pill("Kennismaken", "contact.html#plannen")}</div>
+<div class="wrap foot">
+<div class="foot-brand">{LOGO}<p>Commerciële en financiële regie voor het mkb. Projecten met een duidelijk begin, eind en meetbaar resultaat.</p>
+<div class="soc"><a href="{LINKEDIN}" rel="noopener" target="_blank" aria-label="LinkedIn">{icon('linkedin-logo')}</a><a href="{WA}" rel="noopener" target="_blank" aria-label="WhatsApp">{icon('whatsapp-logo')}</a><a href="mailto:{MAIL}" aria-label="E-mail">{icon('envelope-simple')}</a></div></div>
+<nav aria-label="Footer"><h4>Pagina's</h4>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</nav>
 <div><h4>Diensten</h4><a href="diensten.html#regie">Commerciële regie</a><a href="diensten.html#klanten">Nieuwe klanten vinden</a><a href="diensten.html#financieel">Commercieel en financieel</a></div>
-<div><h4>Contact</h4><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
-</div><div class="wrap legal"><span>&copy; Clearpath Advisory</span>
+<div><h4>Contact</h4><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><p class="addr">Merel 46<br>Bodegraven</p></div>
+</div>
+<div class="wrap legal"><span>&copy; {YEAR} Clearpath Advisory · KvK 61308692</span>
+<nav class="legal-links" aria-label="Juridisch">{"".join(f'<a href="{s}.html">{LEGAL[s][0]}</a>' for s in LEGAL)}</nav>
 <a class="powered" href="https://funnelbricks.com" rel="noopener" target="_blank">Powered by <img src="img/funnelbricks.svg" alt="" width="18" height="18"><b>Funnelbricks</b></a></div></footer>
 </div>
 <script src="js/en.js?v={VER}" defer></script><script src="js/site.js?v={VER}" defer></script></body></html>"""
@@ -64,12 +69,7 @@ def head(eyebrow, h1, lead):
 <div class="wrap hero-in"><div class="hero-txt"><p class="eyebrow">/ {eyebrow}</p><h1 data-split>{h1}</h1><p class="lead">{lead}</p></div></div></section>"""
 
 
-CTA = f"""<section class="cta-wrap"><div class="cta" data-dark>
-<p class="eyebrow">/ Jouw volgende stap</p>
-<h2>Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></h2>
-<p>Plan een kennismaking van 30 minuten. We maken het meteen concreet.</p>
-<div class="acts">{KENNIS}<a class="ghost" href="{WA}" rel="noopener" target="_blank">{icon('whatsapp-logo')} WhatsApp</a><a class="ghost" href="tel:{TEL}">{icon('phone')} Bel me</a></div>
-</div></section>"""
+CTA = ""  # the dark footer carries the closing call to action
 
 # Product-style panels: hairline rows, mono indices, no icon tiles or bubbly chips.
 GRID = "".join(f'<line x1="0" x2="320" y1="{y}" y2="{y}"/>' for y in (14, 52, 90, 128))
@@ -334,12 +334,32 @@ CONTACT = f"""
 </div>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>"""
 
+YEAR = 2026
+LEGAL = {  # slug -> (title, source body in legal/, original source)
+    "algemene-voorwaarden": ("Algemene voorwaarden", "av"),
+    "privacy": ("Privacyverklaring", "privacybeleid"),
+    "disclaimer": ("Disclaimer", "disclaimer"),
+}
+
+
+def legal_page(slug):
+    title, src = LEGAL[slug]
+    doc = (ROOT / "legal" / f"{src}.html").read_text(encoding="utf-8").replace(MAIL, f'<a href="mailto:{MAIL}">{MAIL}</a>')
+    others = "".join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{LEGAL[s][0]}</a>' for s in LEGAL)
+    return head("Juridisch", title, "Clearpath Advisory, handelsnaam van P. van Ooijen. KvK 61308692, Merel 46, Bodegraven.") + f"""
+<section class="sec"><div class="wrap docwrap">
+<aside class="doc-nav"><p class="mono">Juridisch</p>{others}<p class="doc-note">Dit document is alleen in het Nederlands beschikbaar.</p></aside>
+<article class="doc notranslate" lang="nl">{doc}</article>
+</div></section>"""
+
+
 PAGES = {
     "index": ("Clearpath Advisory | Commerciële regie voor het mkb", "Ik breng scherp in beeld waarom commerciële resultaten achterblijven en zorg dat ze structureel verbeteren.", HOME),
     "diensten": ("Diensten | Clearpath Advisory", "Commerciële regie, nieuwe klanten vinden en commercieel en financieel sparren voor het mkb.", DIENSTEN),
     "aanpak": ("Aanpak | Clearpath Advisory", "Afgebakende projecten met een duidelijk begin, eind en meetbaar resultaat.", AANPAK),
     "over": ("Over Peter van Ooijen | Clearpath Advisory", "Ruim twintig jaar aan tafel met ondernemers: commercieel scherp en financieel onderlegd.", OVER),
     "contact": ("Kennismaken | Clearpath Advisory", "Plan een kennismaking met Peter van Ooijen of neem contact op via WhatsApp, telefoon of e-mail.", CONTACT),
+    **{s: (f"{v[0]} | Clearpath Advisory", f"{v[0]} van Clearpath Advisory.", legal_page(s)) for s, v in LEGAL.items()},
 }
 
 if __name__ == "__main__":

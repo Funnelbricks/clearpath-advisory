@@ -43,6 +43,7 @@ def strings():
     for f in sorted(ROOT.glob("*.html")):
         p = P()
         html = f.read_text(encoding="utf-8")
+        html = re.sub(r"<article class=\"doc notranslate\".*?</article>", "", html, flags=re.S)  # legal docs stay Dutch
         head = re.search(r"<title>(.*?)</title>.*?name=\"description\" content=\"(.*?)\"", html, re.S)
         p.out += [norm(head[1]), norm(head[2])]
         p.feed(html)
