@@ -149,11 +149,28 @@ HOME = f"""
 <h1 data-split>Waar laat jij <em>omzet liggen?</em></h1>
 <p class="lead">Ik breng scherp in beeld waarom commerciële resultaten achterblijven en zorg dat ze structureel verbeteren.</p>
 <div class="acts">{KENNIS}<a class="ghost" href="#herken">Herken je dit? {icon('arrow-down')}</a></div></div>
-<div class="hero-ui" aria-hidden="true">
-<div class="ui glass" data-feed><p class="ui-h"><span>Commerciële scan</span><em class="st live">Analyse</em></p>
-{rows(["De ondernemer is de hoofdverkoper", "Nieuwe business blijft uit", "Energie gaat naar kansen zonder resultaat", "Omzet groeit, rendement niet"])}
-<div class="next"><p class="mono">Volgende stap</p><p>Focus, structuur en regie</p>
-<svg viewBox="0 0 320 70" class="chart"><g class="grid"><line x1="0" x2="320" y1="10" y2="10"/><line x1="0" x2="320" y1="40" y2="40"/><line x1="0" x2="320" y1="70" y2="70"/></g><path class="s2" pathLength="1" d="M0 62C50 60 90 52 140 44S230 22 320 10"/><circle class="end" cx="320" cy="10" r="4"/></svg></div>
+<div class="hero-ui">
+<div class="story" data-story aria-label="Van wirwar naar een helder pad: scan, regie, resultaat">
+<div class="story-h"><span class="st live">Clearpath</span>{"".join(f'<span class="step" data-s="{k}"><b>0{k}</b>{w}<i></i></span>' for k, w in ((1, "Scan"), (2, "Regie"), (3, "Resultaat")))}</div>
+<div class="stage">
+<svg viewBox="0 0 460 250" aria-hidden="true">
+<g class="gridl">{"".join(f'<line x1="0" x2="460" y1="{y}" y2="{y}"/>' for y in (50, 100, 150, 200))}</g>
+<path class="tangle" pathLength="1" d="M20 210C70 120 120 236 150 150S110 50 196 104 270 226 300 142 240 36 330 74 430 196 440 70"/>
+<path class="tangle t2" pathLength="1" d="M30 120C90 220 140 40 200 170S300 30 330 180 400 90 440 150"/>
+<path class="road-base" d="M20 232C140 228 220 176 284 124S392 42 440 30"/>
+<path class="road" data-road pathLength="1" d="M20 232C140 228 220 176 284 124S392 42 440 30"/>
+<circle class="runner" r="5"/>
+</svg>
+<span class="issue" style="--x:14%;--y:30%;--d:0s">Jij bent de hoofdverkoper</span>
+<span class="issue" style="--x:52%;--y:12%;--d:.35s">Geen nieuwe klanten</span>
+<span class="issue" style="--x:30%;--y:66%;--d:.7s">Energie lekt weg</span>
+<span class="issue" style="--x:62%;--y:58%;--d:1.05s">Rendement blijft achter</span>
+{"".join(f'<span class="node" data-at="{a}" style="--d:{d}s"><b></b>{w}</span>' for a, d, w in ((.3, .5, "Focus"), (.58, 1.1, "Structuur"), (.84, 1.7, "Regie")))}
+</div>
+<div class="story-f">
+<p class="cap"><span data-c="1">Waar lekt je omzet weg?</span><span data-c="2">Eén helder pad: focus, structuur en regie.</span><span data-c="3">Een commerciële organisatie die werkt, ook zonder jou.</span></p>
+<div class="res">{"".join(f'<span style="--w:{w}%;--d:{d}s"><em>{n}</em><i></i></span>' for n, w, d in (("Rendement", 82, 0), ("Rust", 70, .15), ("Waarde", 90, .3)))}</div>
+</div>
 </div></div></div>
 <div class="wrap stats">
 <div><b><span data-count="20">20</span>+</b><p>jaar aan tafel met ondernemers en zakelijk leiders</p></div>

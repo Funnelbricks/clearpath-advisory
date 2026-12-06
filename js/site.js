@@ -182,3 +182,32 @@ $$('.tabwrap').forEach((w) => {
   });
   if (reduce) w.classList.add('paused');
 });
+
+// Hero story: 01 scan (tangle + issues) -> 02 regie (clear path, milestones) -> 03 resultaat (bars), loops
+document.querySelectorAll('[data-story]').forEach(st => {
+  const road = st.querySelector('[data-road]'), runner = st.querySelector('.runner'), stage = st.querySelector('.stage');
+  const L = road.getTotalLength();
+  // place milestone labels on the path
+  st.querySelectorAll('.node').forEach(n => {
+    const p = road.getPointAtLength(L * +n.dataset.at);
+    n.style.left = (p.x / 460 * 100) + '%'; n.style.top = (p.y / 250 * 100) + '%';
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { st.dataset.act = 3; runner.setAttribute('cx', 440); runner.setAttribute('cy', 30); return; }
+  const ACT = 4600; let act = 0, t0 = 0, visible = true;
+  const go = a => { act = a; st.dataset.act = a; t0 = performance.now(); };
+  const tick = now => {
+    if (visible && act) {
+      const k = Math.min(1, (now - t0) / 2400), e = 1 - Math.pow(1 - k, 3);
+      const p = road.getPointAtLength(L * (act === 1 ? 0 : act === 2 ? e : 1));
+      runner.setAttribute('cx', p.x); runner.setAttribute('cy', p.y);
+      if (now - t0 > ACT) {
+        if (act < 3) go(act + 1);
+        else { st.classList.add('reset'); delete st.dataset.act; act = 0; setTimeout(() => { st.classList.remove('reset'); go(1); }, 500); }
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !act) go(1); }).observe(stage);
+  requestAnimationFrame(tick);
+});
