@@ -184,10 +184,12 @@ HOME = f"""
 <h2 class="h2">Zo laten de meeste ondernemers <em>omzet liggen.</em></h2>
 <p class="sub">Niet door de markt, maar door wat er binnen gebeurt.</p>
 <ol class="nums">{"".join(f'<li><span>{i + 1:02d}</span><p><b>{a}</b> {b}</p></li>' for i, (a, b) in enumerate(HERKEN))}</ol></div>
-<div class="oldcard rv" data-dark aria-hidden="true"><p class="mono row"><span>Het oude patroon</span><span>Rol / eigenaar</span></p>
-<p class="oldtitle">Alles op <em>jouw</em> schouders.</p>
-<ol class="roles">{"".join(f'<li style="--i:{i}"><span>{w}</span><i></i><b>Jij</b></li>' for i, w in enumerate(["Verkoop", "Acquisitie", "Salesteam", "Marges", "Cijfers"]))}</ol>
-<p class="mono sum"><span>5 rollen</span><span>1 persoon</span></p></div>
+<div class="oldcard rv" data-dark data-swap data-state="nu">
+<div class="mono row"><span>Wie doet wat?</span><span class="seg" role="group" aria-label="Vergelijk"><button type="button" data-to="nu" aria-pressed="true">Nu</button><button type="button" data-to="straks" aria-pressed="false">Na Clearpath</button></span></div>
+<p class="oldtitle"><span class="sw a">Alles op <em>jouw</em> schouders.</span><span class="sw b">Ieder zijn rol. <em>Jij</em> stuurt.</span></p>
+<p class="oldsub"><span class="sw a">Jij verkoopt, zoekt klanten, stuurt het team en bewaakt marges en cijfers. Je bedrijf groeit dus nooit harder dan jij kunt werken.</span><span class="sw b">Elke taak heeft een vaste eigenaar of een vast proces. Jij houdt overzicht en neemt de keuzes die ertoe doen.</span></p>
+<ol class="roles">{"".join(f'<li style="--i:{i}"><span>{w}</span><i></i><b><span class="sw a">Jij</span><span class="sw b">{o}</span></b></li>' for i, (w, o) in enumerate([("Verkoop", "Salesteam"), ("Acquisitie", "Vast proces"), ("Salesteam", "Duidelijke rollen"), ("Marges", "Prijsafspraken"), ("Cijfers", "Vast ritme")]))}</ol>
+<p class="mono sum"><span>5 taken</span><span><span class="sw a">1 persoon</span><span class="sw b">Jij houdt de regie</span></span></p></div>
 </div></section>
 
 <section class="sec"><div class="wrap"><p class="statement" data-words><b>Het ligt zelden aan de markt.</b> Wanneer commerciële resultaten achterblijven, ligt de oorzaak meestal dichter bij huis. Het ontbreekt aan focus, structuur en regie. Mijn rol is niet die van extra verkoper: ik zorg dat je commerciële organisatie werkt, ook zonder mij.</p></div></section>

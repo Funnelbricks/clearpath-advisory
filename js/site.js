@@ -211,3 +211,18 @@ document.querySelectorAll('[data-story]').forEach(st => {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !act) go(1); }).observe(stage);
   requestAnimationFrame(tick);
 });
+
+// Before/after card: auto-flips Nu <-> Na Clearpath while visible; a click takes over
+document.querySelectorAll('[data-swap]').forEach(card => {
+  const btns = card.querySelectorAll('[data-to]');
+  const set = v => { card.dataset.state = v; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.to === v)); };
+  let timer = 0;
+  const stop = () => { clearInterval(timer); timer = 0; };
+  btns.forEach(b => b.addEventListener('click', () => { stop(); manual = true; set(b.dataset.to); }));
+  let manual = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !manual && !timer) timer = setInterval(() => set(card.dataset.state === 'nu' ? 'straks' : 'nu'), 4200);
+    else if (!e.isIntersecting) stop();
+  }, { threshold: .5 }).observe(card);
+});
