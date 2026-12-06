@@ -1,6 +1,39 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+// Language: Dutch source, English from i18n/en.json (window.EN). Runs before any text gets split into spans.
+const LANG = (() => { try { return localStorage.lang === 'en' ? 'en' : 'nl'; } catch (e) { return 'nl'; } })();
+const norm = (s) => s.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
+const T = (s) => (LANG === 'en' && window.EN && EN[norm(s)]) || s;
+if (LANG === 'en' && window.EN) {
+  document.documentElement.lang = 'en';
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.parentElement.closest('script,style,svg,.notranslate') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach((n) => {
+    const k = norm(n.textContent);
+    if (k && EN[k]) n.textContent = n.textContent.match(/^\s*/)[0] + EN[k] + n.textContent.match(/\s*$/)[0];
+  });
+  $$('[alt],[aria-label],[title]').forEach((el) => ['alt', 'aria-label', 'title'].forEach((a) => {
+    const v = el.getAttribute(a);
+    if (v && EN[norm(v)]) el.setAttribute(a, EN[norm(v)]);
+  }));
+  document.title = T(document.title);
+  const md = document.querySelector('meta[name=description]');
+  if (md) md.content = T(md.content);
+}
+document.documentElement.classList.remove('tr-wait');
+$$('[data-lang]').forEach((b) => {
+  b.querySelector('[data-lang-label]').textContent = LANG === 'en' ? 'NL' : 'EN';
+  b.setAttribute('aria-label', LANG === 'en' ? 'Bekijk in het Nederlands' : 'View in English');
+  b.addEventListener('click', () => {
+    try { localStorage.lang = LANG === 'en' ? 'nl' : 'en'; } catch (e) {}
+    location.reload();
+  });
+});
+
 // Mobile menu
 const burger = document.querySelector('.burger');
 burger.addEventListener('click', () => {
@@ -52,7 +85,7 @@ $$('[data-quiz]').forEach((q) => {
     const n = opts.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
     score.textContent = n;
     ring.style.strokeDashoffset = 100 - n * 20;
-    verdict.textContent = msg[n];
+    verdict.textContent = T(msg[n]);
   }));
 });
 
@@ -145,7 +178,7 @@ $$('.tabwrap').forEach((w) => {
   pb.addEventListener('click', () => {
     const p = w.classList.toggle('paused');
     pb.innerHTML = `<i class="ph ph-${p ? 'play' : 'pause'}" aria-hidden="true"></i>`;
-    pb.setAttribute('aria-label', p ? 'Afspelen' : 'Pauzeren');
+    pb.setAttribute('aria-label', T(p ? 'Afspelen' : 'Pauzeren'));
   });
   if (reduce) w.classList.add('paused');
 });

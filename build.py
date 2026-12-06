@@ -11,10 +11,10 @@ VER = "dev"  # set in __main__ from a css/js hash (cache-busting)
 
 NAV = [("index", "Home"), ("diensten", "Diensten"), ("aanpak", "Aanpak"), ("over", "Over Peter"), ("contact", "Contact")]
 
-MARK = """<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="6" fill="#2f7f7b"/>
-<path d="M46 100C50 70 68 50 100 44V58C78 61 64 76 60 100Z" fill="#fff"/><path d="M0 100C14 82 30 74 46 72C40 80 37 90 36 100Z" fill="#cfe3e1"/></svg>"""
-
-LOGO = f'<a class="logo" href="index.html" aria-label="Clearpath Advisory, naar home">{MARK}<span><b>Clearpath</b><small>Advisory</small></span></a>'
+# Logo = outlined vector rebuilt from the client's reference by brand/build_logo.py; wordmark follows currentColor.
+LOGO_SVG = (ROOT / "img" / "clearpath-logo.svg").read_text(encoding="utf-8").replace('fill="#162a3f"', 'fill="currentColor"').replace(
+    'role="img" aria-label="Clearpath Advisory"', 'class="lockup" aria-hidden="true"')
+LOGO = f'<a class="logo" href="index.html" aria-label="Clearpath Advisory, naar home">{LOGO_SVG}</a>'
 
 
 def icon(name):
@@ -34,17 +34,18 @@ def page(slug, title, desc, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/mark.svg">
+<link rel="icon" href="img/clearpath-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="css/site.css?v={VER}"><script>document.documentElement.classList.add('js')</script></head><body>
+<link rel="stylesheet" href="css/site.css?v={VER}"><script>document.documentElement.classList.add('js');try{{if(localStorage.lang==="en")document.documentElement.classList.add("tr-wait")}}catch(e){{}}</script></head><body>
 <div class="frame">
 <header class="nav"><div class="bar">{LOGO}<nav class="links" id="menu">{links}</nav>
+<div class="nav-r"><button class="lang notranslate" type="button" data-lang aria-label="Language: English / Nederlands"><i class="ph ph-globe-simple" aria-hidden="true"></i><span data-lang-label>EN</span></button>
 {pill("Kennismaken", "contact.html#plannen", "sm")}
-<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></header>
+<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div></div></header>
 <main>{body}</main>
 <footer><div class="wrap foot">
 <div>{LOGO}<p>Commerciële en financiële regie voor het mkb. Projecten met een duidelijk begin, eind en meetbaar resultaat.</p></div>
@@ -54,7 +55,7 @@ def page(slug, title, desc, body):
 </div><div class="wrap legal"><span>&copy; Clearpath Advisory</span>
 <a class="powered" href="https://funnelbricks.com" rel="noopener" target="_blank">Powered by <img src="img/funnelbricks.svg" alt="" width="18" height="18"><b>Funnelbricks</b></a></div></footer>
 </div>
-<script src="js/site.js?v={VER}" defer></script></body></html>"""
+<script src="js/en.js?v={VER}" defer></script><script src="js/site.js?v={VER}" defer></script></body></html>"""
 
 
 def head(eyebrow, h1, lead):
@@ -343,12 +344,17 @@ PAGES = {
 
 if __name__ == "__main__":
     import hashlib
-    VER = hashlib.md5((ROOT / "css/site.css").read_bytes() + (ROOT / "js/site.js").read_bytes()).hexdigest()[:8]
-    (ROOT / "img" / "mark.svg").write_text(MARK.replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""), encoding="utf-8")
+    import json
+    en = json.loads((ROOT / "i18n" / "en.json").read_text(encoding="utf-8"))
+    (ROOT / "js" / "en.js").write_text("window.EN=" + json.dumps(en, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
+    VER = hashlib.md5((ROOT / "css/site.css").read_bytes() + (ROOT / "js/site.js").read_bytes() + (ROOT / "js/en.js").read_bytes()).hexdigest()[:8]
     for slug, (t, d, b) in PAGES.items():
         html = page(slug, t, d, b)
         assert not re.search("[\u2014\u2013]", html), f"em/en dash in {slug}"
         for ref in re.findall(r'(?:href|src)="([^"#:?]+\.(?:html|webp|css|js|svg))', html):
             assert (ROOT / ref).exists() or ref.endswith(".html") and ref[:-5] in PAGES, f"{slug}: missing {ref}"
         (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
+    import i18n_scan
+    missing = [s for s in i18n_scan.strings() if s not in en]
+    assert not missing, f"untranslated (add to i18n/en.json): {missing}"
     print("built", len(PAGES), "pages, v", VER)
