@@ -198,7 +198,7 @@ HOME = f"""
 </div></div></section>
 
 <section class="sec"><div class="wrap peter rv">
-<div class="avatar" aria-hidden="true">PvO</div>
+<img class="avatar" src="img/peter.webp" alt="Peter van Ooijen" width="104" height="104" loading="lazy">
 <blockquote><p>“Omzet is waar het begint, niet waar het ophoudt. Het gaat om wat groei werkelijk oplevert: in rendement, in rust en in waarde van de onderneming.”</p>
 <footer><b>Peter van Ooijen CFP®</b><span>Ondernemer, commercieel en financieel</span></footer></blockquote>
 <a class="arrow" href="over.html">Meer over Peter {icon('arrow-right')}</a></div></section>
@@ -257,7 +257,7 @@ AANPAK = head("Aanpak", "Geen vaste rol. <em>Wel een helder doel.</em>", "Zo ver
 
 OVER = head("Over Peter", "Peter van Ooijen <em>CFP®</em>", "Ondernemer, commercieel en financieel. Ruim twintig jaar aan tafel met ondernemers en zakelijk leiders.") + f"""
 <div class="flow">{FLOWLINE}<section class="sec"><div class="wrap split">
-<figure class="rv"><img src="img/vergaderruimte.webp" alt="Lichte vergaderruimte met grote ramen" loading="lazy"></figure>
+<figure class="rv portrait"><img src="img/peter.webp" alt="Peter van Ooijen" loading="lazy"></figure>
 <div class="rv"><h2 class="h2">De vraag <em>achter de vraag.</em></h2>
 <p class="body">Ruim twintig jaar zit ik aan tafel met ondernemers en zakelijk leiders. Over hun commercie, hun cijfers en de keuzes die ertoe doen. Als ondernemer weet ik hoe het is wanneer alles op jouw schouders rust.</p>
 <p class="body">Mijn kracht zit in de combinatie: commercieel scherp, financieel onderlegd en altijd op zoek naar de vraag achter de vraag.</p>
@@ -289,7 +289,7 @@ CONTACT = f"""
 <h1 data-split>Waar laat jij omzet liggen? <em>Laten we het onderzoeken.</em></h1>
 <p class="lead">Een gesprek van 30 minuten met Peter van Ooijen. We kijken samen waar je omzet laat liggen en wat de eerste stap is.</p>
 <ul class="proof"><li>{icon('clock')}30 minuten, op een moment dat jou uitkomt</li><li>{icon('seal-check')}Certified Financial Planner (CFP®)</li><li>{icon('handshake')}Ruim twintig jaar aan tafel met ondernemers</li></ul>
-<div class="who"><span class="avatar sm" aria-hidden="true">PvO</span><span><b>Peter van Ooijen CFP®</b>Ondernemer, commercieel en financieel</span></div>
+<div class="who"><img class="avatar sm" src="img/peter.webp" alt="Peter van Ooijen" width="52" height="52"><span><b>Peter van Ooijen CFP®</b>Ondernemer, commercieel en financieel</span></div>
 </div>
 <div class="book" id="plannen"><div class="book-h"><span><b>Plan je kennismaking</b><small>30 minuten · online agenda</small></span><em class="st live">Agenda open</em></div>
 <div class="calendly-inline-widget" data-url="{CAL}/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=2f7f7b" style="min-width:280px;height:640px"></div>
@@ -313,7 +313,7 @@ CONTACT = f"""
 </div></section>
 
 <section class="sec"><div class="wrap peter rv">
-<div class="avatar" aria-hidden="true">PvO</div>
+<img class="avatar" src="img/peter.webp" alt="Peter van Ooijen" width="104" height="104" loading="lazy">
 <blockquote><p>“Mijn rol is niet die van extra verkoper. Ik zorg dat je commerciële organisatie werkt, ook zonder mij.”</p>
 <footer><b>Peter van Ooijen CFP®</b><span>Ondernemer, commercieel en financieel</span></footer></blockquote>
 <a class="arrow" href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn {icon('arrow-up-right')}</a></div></section>

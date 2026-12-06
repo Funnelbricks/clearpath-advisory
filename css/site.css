@@ -439,3 +439,10 @@ details p{color:var(--muted);padding:0 0 22px;max-width:60ch}
 .lang:hover{background:rgb(14 35 48/.06)}
 .nav.on-dark .lang{border-color:rgb(255 255 255/.24)}
 .nav.on-dark .lang:hover{background:rgb(255 255 255/.1)}
+
+/* Peter photo */
+img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--soft)}
+.peter img.avatar{box-shadow:0 0 0 4px var(--panel),0 0 0 5px var(--line)}
+.who img.avatar{box-shadow:0 0 0 2px rgb(156 227 207/.5)}
+.split figure.portrait{aspect-ratio:4/4.4;max-width:560px}
+.split figure.portrait img{object-position:50% 25%}
