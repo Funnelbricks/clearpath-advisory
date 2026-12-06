@@ -318,8 +318,8 @@ CONTACT = f"""
 <div class="flow">
 <section class="sec"><div class="wrap quiz rv" data-quiz>
 <div><p class="eyebrow">/ Snelle check</p><h2 class="h2">Hoeveel van deze <em>herken jij?</em></h2>
-<p class="sub">Tik aan wat bij jouw onderneming past.</p>
-<div class="opts">{"".join(f'<button type="button" class="opt" aria-pressed="false"><i class="ph ph-check"></i><span><b>{a}</b> {b}</span></button>' for a, b in HERKEN)}</div></div>
+<p class="sub">Tik aan wat bij jouw onderneming past.</p></div>
+<div class="opts">{"".join(f'<button type="button" class="opt" aria-pressed="false"><i class="ph ph-check"></i><span><b>{a}</b> {b}</span></button>' for a, b in HERKEN)}</div>
 <div class="meter" data-dark><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="val" cx="60" cy="60" r="52" pathLength="100"/></svg>
 <p class="score"><b data-score>0</b>/5</p>
 <p class="verdict" data-verdict aria-live="polite">Tik aan wat je herkent.</p>

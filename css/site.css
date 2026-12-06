@@ -421,7 +421,9 @@ body{font-size:16px}
 .book-h span{display:flex;flex-direction:column}
 .book-h b{font-family:var(--head);font-weight:500;font-size:17px}
 .book-h small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.quiz{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:stretch}
+.quiz{display:grid;grid-template-columns:1.25fr .75fr;gap:0 32px;align-items:stretch}
+.quiz>div:first-child{grid-column:1/-1;margin-bottom:32px}
+.quiz .opts{margin-top:0}
 .opts{display:grid;gap:10px;margin-top:32px}
 .opt{display:flex;align-items:center;gap:16px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--muted);transition:border-color .2s,background .2s,transform .15s}
 .opt b{color:var(--ink);font-weight:500}
@@ -430,7 +432,7 @@ body{font-size:16px}
 .opt:active{transform:scale(.99)}
 .opt[aria-pressed=true]{background:#e6f2ef;border-color:var(--teal)}
 .opt[aria-pressed=true] i{background:var(--teal);border-color:var(--teal);color:#fff;transform:rotate(-8deg) scale(1.08)}
-.meter{position:sticky;top:96px;align-self:start;background:linear-gradient(160deg,var(--dark-2),var(--dark));color:#fff;border-radius:24px;padding:40px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.meter{justify-content:center;background:linear-gradient(160deg,var(--dark-2),var(--dark));color:#fff;border-radius:24px;padding:40px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .meter svg{width:170px;height:170px;transform:rotate(-90deg)}
 .meter circle{fill:none;stroke:rgb(255 255 255/.1);stroke-width:8}
 .meter .val{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .8s var(--ease)}
@@ -455,7 +457,7 @@ details p{color:var(--muted);padding:0 0 22px;max-width:60ch}
 @media (max-width:1024px){
 .chero-in,.quiz,.faq{grid-template-columns:minmax(0,1fr)}
 .chero{padding-top:120px}
-.meter{position:static}
+.meter{margin-top:24px}
 .expect,.ways{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
