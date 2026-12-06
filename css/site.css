@@ -608,3 +608,23 @@ img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--s
 .route li>i svg,.proof i svg,.opt i svg{width:1em;height:1em}
 .route li>i{width:48px;height:48px;font-size:20px;background:#eef6f4;border-color:rgb(47 127 123/.18);color:var(--teal-d)}
 .route::before{top:23px;left:24px;right:24px}
+/* hero story: light card on the dark hero */
+.story{background:rgb(255 255 255/.94);border-color:rgb(255 255 255/.6);color:var(--ink);box-shadow:0 40px 90px -30px rgb(0 0 0/.6)}
+.story-h{border-bottom-color:var(--line)}
+.story-h .st{color:var(--muted)}
+.step{color:#8a979e}
+.story[data-act="1"] .step[data-s="1"],.story[data-act="2"] .step[data-s="2"],.story[data-act="3"] .step[data-s="3"]{color:var(--ink);background:#eef6f4}
+.step i{background:var(--teal)}
+.gridl line{stroke:rgb(14 35 48/.07)}
+.tangle{stroke:rgb(14 35 48/.38)}
+.tangle.t2{stroke:rgb(14 35 48/.18)}
+.road-base{stroke:rgb(47 127 123/.08)}
+.road{stroke:var(--teal);filter:drop-shadow(0 4px 8px rgb(47 127 123/.3))}
+.runner{fill:var(--teal);stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 2px 6px rgb(47 127 123/.5))}
+.issue{background:#fff;border-color:rgb(214 150 60/.4);color:var(--ink);box-shadow:0 6px 18px -8px rgb(14 35 48/.25)}
+.issue::before{background:#d6963c;box-shadow:0 0 0 3px rgb(214 150 60/.18)}
+.node b{background:#fff;border-color:var(--teal);box-shadow:0 0 0 6px rgb(47 127 123/.12)}
+.node span{background:#fff;border-color:rgb(47 127 123/.3);color:var(--ink);box-shadow:0 6px 18px -8px rgb(14 35 48/.25)}
+.res span{color:var(--muted)}
+.res i{background:rgb(14 35 48/.07)}
+.res i::after{background:var(--teal)}
