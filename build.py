@@ -3,6 +3,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 CAL = "https://calendly.com/verbeterjezaken-info"
+BASE = "https://funnelbricks.github.io/clearpath-advisory/"  # change when the own domain goes live
 TEL, TEL_TXT = "+31683826581", "06 83 82 65 81"
 WA = "https://wa.me/31683826581"
 MAIL = "info@verbeterjezaken.nl"  # ponytail: swap to the Clearpath domain once it exists
@@ -28,19 +29,27 @@ def pill(label, href, cls=""):
 KENNIS = pill("Kennismaken", "contact.html#plannen")
 
 
+LDJSON = '<script type="application/ld+json">' + __import__("json").dumps({
+    "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Clearpath Advisory",
+    "description": "Commerciële en financiële regie voor het mkb.", "url": BASE, "logo": BASE + "img/clearpath-logo.svg", "image": BASE + "img/og.jpg",
+    "telephone": TEL, "email": MAIL, "areaServed": "NL", "founder": {"@type": "Person", "name": "Peter van Ooijen", "jobTitle": "Certified Financial Planner (CFP)", "sameAs": LINKEDIN},
+    "address": {"@type": "PostalAddress", "streetAddress": "Merel 46", "addressLocality": "Bodegraven", "addressCountry": "NL"}, "sameAs": [LINKEDIN],
+}, ensure_ascii=False) + "</script>"
+
+
 def page(slug, title, desc, body):
+    url = BASE if slug == "index" else f"{BASE}{slug}.html"
     links = "".join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{t}</a>' for s, t in NAV)
     return f"""<!doctype html><html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Clearpath Advisory"><meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b2526">
 <link rel="icon" href="img/clearpath-mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="css/site.css?v={VER}"><script>document.documentElement.classList.add('js');try{{if(localStorage.lang==="en")document.documentElement.classList.add("tr-wait")}}catch(e){{}}</script></head><body>
+<link rel="preload" href="fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}</style>{LDJSON if slug == "index" else ""}<script>document.documentElement.classList.add('js');try{{if(localStorage.lang==="en")document.documentElement.classList.add("tr-wait")}}catch(e){{}}</script></head><body>
 <div class="frame">
 <header class="nav"><div class="bar">{LOGO}<nav class="links" id="menu">{links}</nav>
 <div class="nav-r"><div class="langw notranslate" data-lang><button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Taal / Language"><i class="ph ph-globe-simple" aria-hidden="true"></i></button><div class="lang-menu" role="menu"><p>Taal · Language</p><button type="button" role="menuitemradio" data-set="nl"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#ae1c28" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 7h30v6H0z"/><path fill="#21468b" d="M0 13h30v7H0z"/></svg><span>Nederlands<small>Nederland</small></span><i class="ph ph-check" aria-hidden="true"></i></button><button type="button" role="menuitemradio" data-set="en"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="12" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg><span>English<small>United Kingdom</small></span><i class="ph ph-check" aria-hidden="true"></i></button></div></div>
@@ -52,9 +61,9 @@ def page(slug, title, desc, body):
 <div class="wrap foot">
 <div class="foot-brand">{LOGO}<p>Commerciële en financiële regie voor het mkb. Projecten met een duidelijk begin, eind en meetbaar resultaat.</p>
 <div class="soc"><a href="{LINKEDIN}" rel="noopener" target="_blank" aria-label="LinkedIn">{icon('linkedin-logo')}</a><a href="{WA}" rel="noopener" target="_blank" aria-label="WhatsApp">{icon('whatsapp-logo')}</a><a href="mailto:{MAIL}" aria-label="E-mail">{icon('envelope-simple')}</a></div></div>
-<nav aria-label="Footer"><h4>Pagina's</h4>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</nav>
-<div><h4>Diensten</h4><a href="diensten.html#regie">Commerciële regie</a><a href="diensten.html#klanten">Nieuwe klanten vinden</a><a href="diensten.html#financieel">Commercieel en financieel</a></div>
-<div><h4>Contact</h4><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><p class="addr">Merel 46<br>Bodegraven</p></div>
+<nav aria-label="Footer"><p class="fh">Pagina's</p>{"".join(f'<a href="{s}.html">{t}</a>' for s, t in NAV)}</nav>
+<div><p class="fh">Diensten</p><a href="diensten.html#regie">Commerciële regie</a><a href="diensten.html#klanten">Nieuwe klanten vinden</a><a href="diensten.html#financieel">Commercieel en financieel</a></div>
+<div><p class="fh">Contact</p><a href="tel:{TEL}">{TEL_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{LINKEDIN}" rel="noopener" target="_blank">Peter van Ooijen</a><p class="addr">Merel 46<br>Bodegraven</p></div>
 </div>
 <div class="wrap legal"><span>&copy; {YEAR} Clearpath Advisory · KvK 61308692</span>
 <nav class="legal-links" aria-label="Juridisch">{"".join(f'<a href="{s}.html">{LEGAL[s][0]}</a>' for s in LEGAL)}<button type="button" data-cookie-open>Cookies</button></nav>
@@ -120,16 +129,16 @@ SLIDES = [
 
 def slide(i, s):
     key, name, _, h1, h2, txt, chips, img, ui = s
-    return f"""<article class="slide{' on' if i == 0 else ''}" role="tabpanel" aria-label="{name}">
+    return f"""<div class="slide{' on' if i == 0 else ''}" role="tabpanel" aria-label="{name}">
 <div class="slide-txt"><p class="mono">{i + 1:02d} · {name}</p><h3>{h1} <em>{h2}</em></h3><p>{txt}</p>
 <div class="chips">{"".join(f'<span>{x}</span>' for x in chips)}</div>
 <a class="arrow" href="diensten.html#{key}">Meer over {name.lower()} {icon('arrow-right')}</a></div>
-<div class="slide-vis"><img src="img/{img}.webp" alt="">{ui}</div></article>"""
+<div class="slide-vis"><img src="img/{img}.webp" alt="">{ui}</div></div>"""
 
 
 TABS = f"""<div class="tabs" role="tablist">{"".join(f'<button role="tab" aria-selected="{str(i == 0).lower()}" class="tab{" on" if i == 0 else ""}">{icon(s[2])}<span>{s[1]}</span></button>' for i, s in enumerate(SLIDES))}</div>
 <div class="slides">{"".join(slide(i, s) for i, s in enumerate(SLIDES))}</div>
-<div class="tab-ctl"><span class="mono"><b data-cur>01</b> / {len(SLIDES):02d}</span><span><button class="round" data-pause aria-label="Pauzeren">{icon('pause')}</button><button class="round" data-prev aria-label="Vorige">{icon('arrow-left')}</button><button class="round" data-next aria-label="Volgende">{icon('arrow-right')}</button></span></div>"""
+<div class="tab-ctl"><span class="mono"><b data-cur>01</b> / {len(SLIDES):02d}</span><span><button class="round" data-pause aria-label="Pauzeren">{icon('pause')}{icon('play')}</button><button class="round" data-prev aria-label="Vorige">{icon('arrow-left')}</button><button class="round" data-next aria-label="Volgende">{icon('arrow-right')}</button></span></div>"""
 
 WORDS = ["Focus", "Structuur", "Regie", "Rendement", "Rust", "Waarde", "Nieuwe klanten", "Scherp in beeld"]
 MARQ = f'<div class="marq" aria-hidden="true"><div>{"".join(f"<span>{w}</span>" for w in WORDS * 2)}</div></div>'
@@ -387,12 +396,20 @@ if __name__ == "__main__":
     en = json.loads((ROOT / "i18n" / "en.json").read_text(encoding="utf-8"))
     (ROOT / "js" / "en.js").write_text("window.EN=" + json.dumps(en, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
     VER = hashlib.md5((ROOT / "css/site.css").read_bytes() + (ROOT / "js/site.js").read_bytes() + (ROOT / "js/en.js").read_bytes()).hexdigest()[:8]
+    ICONS = {f.stem: f.read_text(encoding="utf-8").replace('<svg ', '<svg aria-hidden="true" focusable="false" ') for f in (ROOT / "icons").glob("*.svg")}
+    CSS = " ".join(l.strip() for l in ((ROOT / "css/fonts.css").read_text(encoding="utf-8") + (ROOT / "css/site.css").read_text(encoding="utf-8")).splitlines() if l.strip())
     for slug, (t, d, b) in PAGES.items():
         html = page(slug, t, d, b)
+        html = re.sub(r'<i class="ph ph-([a-z-]+)"([^>]*)></i>', lambda m: f'<i class="ph ph-{m[1]}"{m[2]}>{ICONS[m[1]]}</i>', html)
         assert not re.search("[\u2014\u2013]", html), f"em/en dash in {slug}"
         for ref in re.findall(r'(?:href|src)="([^"#:?]+\.(?:html|webp|css|js|svg))', html):
             assert (ROOT / ref).exists() or ref.endswith(".html") and ref[:-5] in PAGES, f"{slug}: missing {ref}"
         (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
+    today = __import__("datetime").date.today().isoformat()
+    NL = chr(10)
+    urls = "".join(f"<url><loc>{BASE if s == 'index' else BASE + s + '.html'}</loc><lastmod>{today}</lastmod></url>{NL}" for s in PAGES)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>{NL}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{NL}{urls}</urlset>{NL}', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(NL.join(["User-agent: *", "Allow: /", f"Sitemap: {BASE}sitemap.xml", ""]), encoding="utf-8")
     import i18n_scan
     missing = [s for s in i18n_scan.strings() if s not in en]
     assert not missing, f"untranslated (add to i18n/en.json): {missing}"

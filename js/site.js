@@ -185,7 +185,6 @@ $$('.tabwrap').forEach((w) => {
   const pb = w.querySelector('[data-pause]');
   pb.addEventListener('click', () => {
     const p = w.classList.toggle('paused');
-    pb.innerHTML = `<i class="ph ph-${p ? 'play' : 'pause'}" aria-hidden="true"></i>`;
     pb.setAttribute('aria-label', T(p ? 'Afspelen' : 'Pauzeren'));
   });
   // swipe between slides on touch screens

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://funnelbricks.github.io/clearpath-advisory/sitemap.xml
