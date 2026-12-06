@@ -23,7 +23,8 @@ em{font-style:normal;color:var(--teal)}
 .center{text-align:center}
 
 /* nav: transparent over the hero, centred link pill (Banklio), solid blurred bar once scrolled */
-.nav{position:sticky;top:0;z-index:30;height:84px;margin-bottom:-84px}
+.nav{position:sticky;top:0;z-index:30;height:84px;margin-bottom:-84px;transition:transform .45s var(--ease)}
+.nav.hide{transform:translateY(-110%)}
 .bar{height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:0 var(--gut);transition:background .35s,box-shadow .35s,color .35s,height .35s}
 .nav.on-dark .bar{color:#fff}
 .nav.stuck .bar{background:rgb(245 248 248/.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line);color:var(--ink);height:72px}

@@ -23,6 +23,21 @@ sentinel.style.cssText = 'position:absolute;top:0;height:40px;width:1px';
 document.body.prepend(sentinel);
 new IntersectionObserver(([e]) => nav.classList.toggle('stuck', !e.isIntersecting)).observe(sentinel);
 
+// Hide the bar while scrolling down, bring it back on any scroll up
+let lastY = scrollY, ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) > 6) {
+      nav.classList.toggle('hide', d > 0 && y > 140 && !document.body.classList.contains('menu-open'));
+      lastY = y;
+    }
+    ticking = false;
+  });
+}, { passive: true });
+
 // Contact quick check: tick what you recognise, ring + verdict update
 $$('[data-quiz]').forEach((q) => {
   const opts = $$('.opt', q), ring = q.querySelector('.val'), score = q.querySelector('[data-score]'), verdict = q.querySelector('[data-verdict]');
