@@ -336,7 +336,7 @@ blockquote footer span{color:var(--muted)}
 .rows li>span:last-child{transition:opacity .5s,color .5s}
 .js [data-feed] .rows li>span:last-child{opacity:.45}
 .js [data-feed] .rows li.on>span:last-child{opacity:1}
-.wd{display:inline-block;animation:wordin .9s var(--ease) both}
+.wd{display:inline-block;padding:.08em 0 .18em;margin:-.08em 0 -.18em;animation:wordin .9s var(--ease) both}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 .js .oldcard .roles li{opacity:0}
