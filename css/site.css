@@ -524,6 +524,8 @@ img.avatar{object-fit:cover;object-position:50% 30%;padding:0;background:var(--s
 @media (max-width:760px){
 .story-h .st{display:none}
 .issue{font-size:11px;padding:4px 9px 4px 7px;max-width:44%;white-space:normal;line-height:1.2}
+.stage .issue:nth-of-type(3){--x:4%;--y:72%}
+.stage .issue:nth-of-type(4){--x:50%;--y:50%}
 .story-f{grid-template-columns:minmax(0,1fr)}
 .res{width:100%}
 }
