@@ -365,7 +365,7 @@ def legal_page(slug):
     title, src = LEGAL[slug]
     doc = (ROOT / "legal" / f"{src}.html").read_text(encoding="utf-8").replace(MAIL, f'<a href="mailto:{MAIL}">{MAIL}</a>')
     others = "".join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{LEGAL[s][0]}</a>' for s in LEGAL)
-    return head("Juridisch", title, "Clearpath Advisory, handelsnaam van P. van Ooijen. KvK 61308692, Merel 46, Bodegraven.") + f"""
+    return head("Juridisch", title, "Clearpath Advisory, handelsnaam van P. van Ooijen.<br>KvK 61308692, Merel 46, Bodegraven.") + f"""
 <section class="sec"><div class="wrap docwrap">
 <aside class="doc-nav"><p class="mono">Juridisch</p>{others}<p class="doc-note">Dit document is alleen in het Nederlands beschikbaar.</p></aside>
 <article class="doc notranslate" lang="nl">{doc}</article>
